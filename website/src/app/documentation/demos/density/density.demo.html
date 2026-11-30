@@ -1,0 +1,61 @@
+<clr-doc-wrapper [title]="title" [showTabs]="false">
+  <article>
+    <h5 class="component-summary">
+      Density controls how much space components take up. Clarity offers <code class="clr-code">regular</code> and
+      <code class="clr-code">compact</code>. Components, including the Datagrid and the TreeTable, adapt their row
+      height, spacing and font size automatically.
+    </h5>
+
+    <h2 id="try-it">Try it</h2>
+    <div class="btn-group btn-outline">
+      <button type="button" class="btn" [class.active]="density === 'regular'" (click)="setDensity('regular')">
+        Regular
+      </button>
+      <button type="button" class="btn" [class.active]="density === 'compact'" (click)="setDensity('compact')">
+        Compact
+      </button>
+    </div>
+
+    <h2 id="integrate">Integrate density into your application</h2>
+    <p>
+      Density is driven by the <code class="clr-code">clr-density</code> attribute. Clarity switches its CSS variables
+      (row heights, paddings, font sizes) according to the attribute's value on any ancestor element. The Addons
+      components, e.g. the TreeTable, read the same variables, so no additional configuration is needed.
+    </p>
+
+    <h3>1. Set the attribute</h3>
+    <p>Set the attribute on the <code class="clr-code">&lt;html&gt;</code> element to apply it to the whole app:</p>
+    <clr-code-snippet [clrCode]="htmlExample" clrLanguage="html"></clr-code-snippet>
+    <p>
+      Without the attribute, the regular density is used. You can also set it on a single container to change the
+      density of only that part of the page.
+    </p>
+
+    <h3>2. Switch it at runtime</h3>
+    <p>Change the attribute from code, e.g. in a small service:</p>
+    <clr-code-snippet [clrCode]="tsExample" clrLanguage="typescript"></clr-code-snippet>
+    <p>Persist the choice (e.g. in <code class="clr-code">localStorage</code>) and apply it at startup if needed.</p>
+
+    <h3>3. Offer a density switch (optional)</h3>
+    <p>For example as a toggle button in the header actions:</p>
+    <clr-code-snippet [clrCode]="menuExample" clrLanguage="html"></clr-code-snippet>
+    <p>
+      The button shows the <code class="clr-code">portrait</code> icon for regular and the
+      <code class="clr-code">ca-compact</code> icon (from the addons icon set) for compact. Both have to be registered:
+    </p>
+    <clr-code-snippet [clrCode]="iconExample" clrLanguage="typescript"></clr-code-snippet>
+
+    <h2 id="notes">Notes</h2>
+    <ul class="list">
+      <li>
+        The attribute value must be exactly <code class="clr-code">compact</code> or
+        <code class="clr-code">regular</code>.
+      </li>
+      <li>
+        Use the Clarity CSS variables (e.g. <code class="clr-code">--clr-base-*</code>,
+        <code class="clr-code">--clr-table-cell-height</code>) instead of fixed sizes in your own styles, so they follow
+        the density as well.
+      </li>
+    </ul>
+  </article>
+</clr-doc-wrapper>

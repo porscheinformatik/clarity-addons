@@ -5,6 +5,7 @@
  */
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
+  checkIcon,
   ClarityIcons,
   ClrCheckboxModule,
   ClrCommonFormsModule,
@@ -27,7 +28,7 @@ import {
   ClrDropdownOverflowDirective,
 } from '@porscheinformatik/clr-addons';
 
-ClarityIcons.addIcons(ellipsisVerticalIcon);
+ClarityIcons.addIcons(checkIcon, ellipsisVerticalIcon);
 
 @Component({
   selector: 'clr-view-edit-section-demo',

@@ -10,10 +10,11 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { ClarityIcons, ClarityModule, cogIcon } from '@clr/angular';
+import { ClarityIcons, ClarityModule, cogIcon, portraitIcon } from '@clr/angular';
 import { Title } from '@angular/platform-browser';
+import { compactIcon } from '@porscheinformatik/clr-addons';
 
-ClarityIcons.addIcons(cogIcon);
+ClarityIcons.addIcons(cogIcon, portraitIcon, compactIcon);
 
 export const PLATFORM_TOKEN = new InjectionToken<string>('clarity');
 
@@ -42,6 +43,8 @@ export class AppComponent implements OnInit {
     { name: 'Clarity (dark)', cdsTheme: 'dark' },
   ];
 
+  density = 'regular';
+
   constructor(
     private renderer: Renderer2,
     private el: ElementRef,
@@ -51,6 +54,7 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.setDensity(this.density);
     this.router.events.subscribe((change: any) => {
       if (change instanceof NavigationEnd) {
         this.bodyClasses.forEach(className => this.renderer.removeClass(this.el.nativeElement, className));
@@ -116,6 +120,15 @@ export class AppComponent implements OnInit {
     }
 
     return returnArray;
+  }
+
+  setDensity(density: string): void {
+    this.density = density;
+    this.document.documentElement.setAttribute('clr-density', density);
+  }
+
+  toggleDensity(): void {
+    this.setDensity(this.density === 'compact' ? 'regular' : 'compact');
   }
 
   setTheme(theme: { cdsTheme: string; name: string }): void {

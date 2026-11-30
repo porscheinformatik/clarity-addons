@@ -21,6 +21,11 @@
       "type": "layout"
     },
     {
+      "url": "density",
+      "text": "Density",
+      "type": "layout"
+    },
+    {
       "url": "brand-avatar",
       "text": "Brand avatar",
       "type": "component"

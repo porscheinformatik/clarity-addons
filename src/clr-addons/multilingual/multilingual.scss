@@ -7,11 +7,11 @@
     }
 
     .clr-multilingual-button {
-      line-height: 0.458333rem;
-      height: 1rem;
+      line-height: calc(var(--clr-base-row-height-20) / 2);
+      height: var(--clr-base-row-height-20);
       min-width: 3.2rem;
       max-width: 3.2rem;
-      --clr-btn-border-radius: 0.5rem;
+      --clr-btn-border-radius: calc(var(--clr-base-row-height-20) / 2);
 
       &:focus {
         outline: none;
@@ -26,7 +26,54 @@
       justify-content: center;
     }
 
-    clr-multilingual-selector {
+    .clr-input-wrapper,
+    .clr-textarea-wrapper {
+      position: relative;
+
+      clr-multilingual-selector {
+        position: absolute;
+        z-index: 1;
+
+        > div,
+        clr-dropdown {
+          display: flex;
+        }
+
+        .clr-multilingual-button {
+          margin: 0;
+        }
+      }
+
+      &:has(> clr-multilingual-selector) {
+        // button offset + button width + the field's standard left padding as gap
+        .clr-input {
+          padding-left: calc(var(--clr-base-horizontal-offset-s) + 3.2rem + 0.4rem);
+        }
+      }
+    }
+
+    .clr-input-wrapper clr-multilingual-selector {
+      left: var(--clr-base-horizontal-offset-s);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    // button sits in the first line; the text starts in the line below it
+    .clr-textarea-wrapper clr-multilingual-selector {
+      left: calc(var(--clr-base-horizontal-offset-s) + var(--cds-alias-object-border-width-100));
+      top: calc(var(--clr-base-vertical-offset-s) + var(--cds-alias-object-border-width-100));
+    }
+
+    .clr-textarea-wrapper:has(> clr-multilingual-selector) .clr-textarea {
+      padding: calc(var(--clr-base-vertical-offset-s) * 2 + var(--clr-base-row-height-20)) 0.4rem
+        var(--clr-base-vertical-offset-s);
+      min-height: calc(
+        var(--clr-base-vertical-offset-s) * 3 + var(--clr-base-row-height-20) +
+          var(--clr-base-typography-line-height-20)
+      );
+    }
+
+    .clr-control-container > clr-multilingual-selector {
       margin-right: 0.3rem;
     }
 
@@ -35,11 +82,12 @@
     }
   }
 
-  .clr-multilingual-dd-entry {
+  .dropdown-menu .clr-multilingual-dd-entry.dropdown-item {
     padding-left: 0.5rem;
     padding-right: 0.5rem;
     display: flex;
     align-items: center;
+    min-height: calc(var(--clr-base-row-height-20) + 2 * var(--clr-base-vertical-offset-m));
 
     .label {
       display: inline-flex;
@@ -47,6 +95,7 @@
       text-transform: uppercase;
       min-width: 2rem;
       padding-right: 0.5rem;
+      margin: 0 var(--clr-base-gap-s) 0 0;
       white-space: nowrap;
     }
   }

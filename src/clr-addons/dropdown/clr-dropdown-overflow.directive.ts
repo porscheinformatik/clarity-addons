@@ -29,8 +29,6 @@ export class ClrDropdownOverflowDirective implements AfterViewChecked, OnDestroy
 
   @ContentChildren(ClrDropdown, { descendants: true }) private readonly nestedDropdownChildren: QueryList<ClrDropdown>;
 
-  public readonly defaultItemMinHeightRem = 1.5;
-
   private alreadyChecked = false;
   private marginBottomPx = 2;
   private deferredCheckPending = false;
@@ -92,10 +90,13 @@ export class ClrDropdownOverflowDirective implements AfterViewChecked, OnDestroy
       return;
     }
     if (!this.alreadyChecked) {
-      const itemMinHeightPx = this.getItemMinHeight(this.clrDropdownMenuItemMinHeight);
-      // see https://stackoverflow.com/questions/22754315/for-loop-for-htmlcollection-elements
-      for (const item of this.getAllChildDropdownMenuItems()) {
-        item.style.minHeight = itemMinHeightPx + 'px';
+      // without an explicit value the item height follows Clarity's density-aware CSS
+      if (this.clrDropdownMenuItemMinHeight) {
+        const itemMinHeightPx = this.convertToPixels(this.clrDropdownMenuItemMinHeight);
+        // see https://stackoverflow.com/questions/22754315/for-loop-for-htmlcollection-elements
+        for (const item of this.getAllChildDropdownMenuItems()) {
+          item.style.minHeight = itemMinHeightPx + 'px';
+        }
       }
       const y = this.elRef.nativeElement.getBoundingClientRect().y;
       const height = window.innerHeight - y;
@@ -128,13 +129,6 @@ export class ClrDropdownOverflowDirective implements AfterViewChecked, OnDestroy
       return maxHeightPx > menuMaxHeightPx ? menuMaxHeightPx : maxHeightPx;
     }
     return menuMaxHeightPx;
-  }
-
-  private getItemMinHeight(itemMinHeightProvided: string | number): number {
-    if (itemMinHeightProvided) {
-      return this.convertToPixels(itemMinHeightProvided);
-    }
-    return this.convertRemToPixels(this.defaultItemMinHeightRem);
   }
 
   private convertToPixels(value: string | number): number {

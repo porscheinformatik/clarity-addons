@@ -9,7 +9,15 @@ import { FormsModule } from '@angular/forms';
 import { Route, RouterModule } from '@angular/router';
 import { APP_ROUTES } from './app.routing';
 
-import { angleIcon, ClarityIcons, ClarityModule, cogIcon, shoppingCartIcon, userIcon } from '@clr/angular';
+import {
+  angleIcon,
+  ClarityIcons,
+  ClarityModule,
+  cogIcon,
+  portraitIcon,
+  shoppingCartIcon,
+  userIcon,
+} from '@clr/angular';
 import {
   ClrSummaryAreaToggle,
   ClrMainNavGroup,
@@ -18,12 +26,13 @@ import {
   ClrHistory,
   ClrHistoryPinned,
   ClrDropdownOverflowDirective,
+  compactIcon,
 } from '@porscheinformatik/clr-addons';
 import { AppContentContainerComponent } from './content-container.component';
 import { RouteHistoryService } from './route-history.service';
 import { SummaryAreaDemo } from './summary-area/summary-area.demo';
 
-ClarityIcons.addIcons(angleIcon, cogIcon, userIcon, shoppingCartIcon);
+ClarityIcons.addIcons(angleIcon, cogIcon, portraitIcon, userIcon, shoppingCartIcon, compactIcon);
 
 @Component({
   selector: 'app-root',
@@ -54,6 +63,8 @@ export class AppComponent implements OnInit {
     { name: 'Clarity (dark)', cdsTheme: 'dark' },
   ];
 
+  density = 'regular';
+
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private routeHistoryService: RouteHistoryService
@@ -61,6 +72,16 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.routeHistoryService.init();
+    this.setDensity(this.density);
+  }
+
+  setDensity(density: string): void {
+    this.density = density;
+    this.document.documentElement.setAttribute('clr-density', density);
+  }
+
+  toggleDensity(): void {
+    this.setDensity(this.density === 'compact' ? 'regular' : 'compact');
   }
 
   setTheme(theme: { cdsTheme: string; name: string }): void {

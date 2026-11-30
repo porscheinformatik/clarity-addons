@@ -13,7 +13,8 @@
     .controls-container {
       display: flex;
       flex: 1;
-      margin-bottom: 0.25rem;
+      align-items: center;
+      margin-bottom: var(--clr-base-vertical-offset-xs);
 
       > :not(.btn-trash) {
         flex: 1;
@@ -194,16 +195,18 @@
 
     .btn-trash {
       padding: 0;
-      margin-top: -0.25rem;
+      margin-top: 0;
+      margin-bottom: 0;
       padding-right: 2px;
     }
 
     .btn-trash-ext {
-      padding-right: 24px;
+      padding-right: calc(var(--clr-base-icon-size-s) + 2 * var(--clr-base-horizontal-offset-xs));
     }
 
     .quick-list-addcompact {
-      margin-top: -0.25rem;
+      margin-top: 0;
+      margin-bottom: 0;
       padding-left: 2px;
       padding-right: 2px;
     }
