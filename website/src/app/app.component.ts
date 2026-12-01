@@ -13,6 +13,8 @@ import { NavigationEnd, Router, RouterModule } from '@angular/router';
 import { ClarityIcons, ClarityModule, cogIcon } from '@clr/angular';
 import { Title } from '@angular/platform-browser';
 
+import { getXmasHeroUrl, getXmasLogoUrl } from './xmas-logo';
+
 ClarityIcons.addIcons(cogIcon);
 
 export const PLATFORM_TOKEN = new InjectionToken<string>('clarity');
@@ -51,6 +53,15 @@ export class AppComponent implements OnInit {
   ) {}
 
   ngOnInit() {
+    const xmasLogo = getXmasLogoUrl();
+    const xmasHero = getXmasHeroUrl();
+    if (xmasLogo && xmasHero) {
+      const rootStyle = this.document.documentElement.style;
+      rootStyle.setProperty('--clarity-logo-url', `url(${xmasLogo})`);
+      rootStyle.setProperty('--clarity-hero-url', `url(${xmasHero})`);
+      rootStyle.setProperty('--clarity-hero-size', 'contain');
+    }
+
     this.router.events.subscribe((change: any) => {
       if (change instanceof NavigationEnd) {
         this.bodyClasses.forEach(className => this.renderer.removeClass(this.el.nativeElement, className));

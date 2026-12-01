@@ -108,8 +108,9 @@
     position: absolute;
     bottom: 0;
     left: 612px;
-    background-image: url('../../assets/images/clarity-logo.svg');
-    background-size: cover;
+    background-image: var(--clarity-hero-url, url('../../assets/images/clarity-logo.png'));
+    background-size: var(--clarity-hero-size, cover);
+    background-repeat: no-repeat;
     background-position: center center;
   }
 }

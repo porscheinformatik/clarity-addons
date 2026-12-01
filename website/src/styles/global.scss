@@ -126,7 +126,10 @@ a.btn-primary {
 }
 
 .header .branding .clarity-logo {
-  background-image: url(../assets/images/clarity-logo.svg);
+  background-image: var(--clarity-logo-url, url(../assets/images/clarity-logo-small.png));
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
   min-width: none;
   padding-left: 8px;
   padding-right: 8px;
