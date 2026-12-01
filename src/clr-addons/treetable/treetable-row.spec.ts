@@ -7,7 +7,8 @@
 import { ComponentFixture, fakeAsync, TestBed, tick, waitForAsync } from '@angular/core/testing';
 import { ClarityModule } from '@clr/angular';
 import { FormsModule } from '@angular/forms';
-import { ClrTreetableActionOverflow, ClrTreetableRow } from '@porscheinformatik/clr-addons';
+import { ClrTreetableActionOverflow } from './treetable-action-overflow';
+import { ClrTreetableRow } from './treetable-row';
 import { Component, DebugElement, signal } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
