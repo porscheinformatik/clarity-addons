@@ -82,6 +82,13 @@ const documentationRoutes: Routes = [
         },
       },
       {
+        path: 'density',
+        loadChildren: () => import('./demos/density/density.demo.module').then(m => m.DensityDemoModule),
+        data: {
+          browserTitle: 'Density',
+        },
+      },
+      {
         path: 'navigation',
         loadChildren: () => import('./demos/navigation/navigation.demo.module').then(m => m.NavigationDemoModule),
         data: {

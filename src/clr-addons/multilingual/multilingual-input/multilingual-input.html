@@ -1,6 +1,6 @@
 <ng-content select="label"></ng-content>
 <div class="clr-control-container" [ngClass]="controlClasses">
-  @if (showLanguageSelector()) {
+  @if (readonly || readonly === '') { @if (showLanguageSelector()) {
   <clr-multilingual-selector
     data-testid="multilingual-input-language-selector"
     [disabled]="disabled"
@@ -11,7 +11,7 @@
     (selectedLangChange)="changeLanguage($event)"
   >
   </clr-multilingual-selector>
-  } @if (readonly || readonly === '') {
+  }
   <span
     [attr.data-testid]="'multilingual-input-readonly-value-' + (selectedLang)"
     [title]="!!shownTexts && !!selectedLang ? shownTexts.get(selectedLang) : ''"
@@ -22,6 +22,18 @@
   } @else {
   <div class="clr-multi-input-wrapper">
     <div class="clr-input-wrapper">
+      @if (showLanguageSelector()) {
+      <clr-multilingual-selector
+        data-testid="multilingual-input-language-selector"
+        [disabled]="disabled"
+        [texts]="shownTexts"
+        [icons]="languageIcons"
+        [selectedLang]="selectedLang"
+        [iconOnly]="showSingleLanguageIconOnly()"
+        (selectedLangChange)="changeLanguage($event)"
+      >
+      </clr-multilingual-selector>
+      }
       <input
         class="clr-input"
         type="text"

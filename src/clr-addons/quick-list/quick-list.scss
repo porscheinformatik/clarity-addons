@@ -4,16 +4,18 @@
   .quick-list {
     .quick-list-option {
       display: flex;
-      margin-bottom: 0.25rem;
+      align-items: center;
+      margin-bottom: var(--clr-base-vertical-offset-xs);
 
       .quick-list-trash {
-        margin-top: -0.25rem !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
         margin-right: 0 !important;
         padding-right: 2px;
       }
 
       .quick-list-trash-ext {
-        padding-right: 24px;
+        padding-right: calc(var(--clr-base-icon-size-s) + 2 * var(--clr-base-horizontal-offset-xs));
       }
     }
 
@@ -32,7 +34,8 @@
     }
 
     .quick-list-addcompact {
-      margin-top: -5px !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
       margin-right: 0 !important;
       padding-left: 2px;
       padding-right: 2px;

@@ -11,6 +11,9 @@
     }
 
     .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 0;
     }
 
@@ -21,11 +24,11 @@
     .ces-title-row {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: var(--clr-base-gap-xs);
     }
 
     .card-text {
-      padding-right: 10px;
+      padding-right: var(--clr-base-horizontal-offset-m);
     }
 
     form,
@@ -34,7 +37,7 @@
     }
 
     .button-bar {
-      margin-top: 1rem;
+      margin-top: var(--clr-base-vertical-offset-xl);
     }
 
     .card-block .btn,
@@ -43,7 +46,7 @@
     .card-footer .btn,
     .card-footer .btn.btn-link,
     .card-footer .card-link {
-      margin: 0 0.6rem 0 0;
+      margin: 0 var(--clr-base-horizontal-offset-l) 0 0;
     }
   }
 
@@ -52,7 +55,7 @@
   }
 
   .ves-badge {
-    margin-left: 0.5rem;
+    margin-left: var(--clr-base-horizontal-offset-m);
     vertical-align: middle;
   }
 
@@ -72,7 +75,7 @@
 
   .ves-actions,
   .card-actions {
-    float: right;
-    margin-top: -0.3em;
+    flex: 0 0 auto;
+    margin-left: auto;
   }
 }

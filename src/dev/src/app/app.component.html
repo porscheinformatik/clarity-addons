@@ -60,6 +60,24 @@
         </clr-dropdown-menu>
       </clr-dropdown>
 
+      <clr-tooltip>
+        <a
+          class="nav-link nav-icon"
+          clrTooltipTrigger
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Density: ' + density"
+          (click)="toggleDensity()"
+          (keydown.enter)="toggleDensity()"
+          (keydown.space)="toggleDensity(); $event.preventDefault()"
+        >
+          <cds-icon [shape]="density === 'compact' ? 'ca-compact' : 'portrait'"></cds-icon>
+        </a>
+        <clr-tooltip-content clrPosition="bottom-left" clrSize="md" *clrIfOpen>
+          Density: {{ density === 'compact' ? 'Compact' : 'Regular' }} (click to switch)
+        </clr-tooltip-content>
+      </clr-tooltip>
+
       <!-- user menu drop down -->
       <clr-dropdown>
         <button type="button" class="nav-icon dropdown-toggle" clrDropdownTrigger>

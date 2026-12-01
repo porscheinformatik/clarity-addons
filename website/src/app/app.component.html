@@ -1,44 +1,61 @@
 @if (!noHeader) {
-<clr-main-container>
-  <clr-header class="header-3">
-    <div class="branding">
-      <a routerLink="/" class="logo-and-title">
-        <span class="cds-icon clarity-logo"></span>
-        <span class="title">{{ productTitle }}</span>
-      </a>
-    </div>
-    <div class="divider"></div>
-    <div class="header-nav" [clr-nav-level]="1">
-      <a
-        id="home-link"
-        class="nav-link"
-        routerLink="/"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        ><span class="nav-text">Home</span></a
-      >
-      <a class="nav-link" routerLink="/documentation" routerLinkActive="active"
-        ><span class="nav-text">Documentation</span></a
-      >
-      <a class="nav-link" routerLink="/icons" routerLinkActive="active"><span class="nav-text">Icons</span></a>
-    </div>
-    <div class="header-actions">
-      <clr-dropdown>
-        <button type="button" class="nav-icon dropdown-toggle" clrDropdownTrigger>
-          <cds-icon shape="cog"></cds-icon>
-        </button>
-        <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
-          @for (theme of themes; track theme) {
-          <button type="button" (click)="setTheme(theme)" clrDropdownItem>
-            {{ theme.name }}
+  <clr-main-container>
+    <clr-header class="header-3">
+      <div class="branding">
+        <a routerLink="/" class="logo-and-title">
+          <span class="cds-icon clarity-logo"></span>
+          <span class="title">{{ productTitle }}</span>
+        </a>
+      </div>
+      <div class="divider"></div>
+      <div class="header-nav" [clr-nav-level]="1">
+        <a
+          id="home-link"
+          class="nav-link"
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ><span class="nav-text">Home</span></a
+        >
+        <a class="nav-link" routerLink="/documentation" routerLinkActive="active"
+          ><span class="nav-text">Documentation</span></a
+        >
+        <a class="nav-link" routerLink="/icons" routerLinkActive="active"><span class="nav-text">Icons</span></a>
+      </div>
+      <div class="header-actions">
+        <clr-dropdown>
+          <button type="button" class="nav-icon dropdown-toggle" clrDropdownTrigger>
+            <cds-icon shape="cog"></cds-icon>
           </button>
-          }
-        </clr-dropdown-menu>
-      </clr-dropdown>
-    </div>
-  </clr-header>
-  <router-outlet></router-outlet>
-</clr-main-container>
+          <clr-dropdown-menu clrPosition="bottom-right" *clrIfOpen>
+            @for (theme of themes; track theme) {
+              <button type="button" (click)="setTheme(theme)" clrDropdownItem>
+                {{ theme.name }}
+              </button>
+            }
+          </clr-dropdown-menu>
+        </clr-dropdown>
+        <clr-tooltip>
+          <a
+            class="nav-link nav-icon"
+            clrTooltipTrigger
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Density: ' + density"
+            (click)="toggleDensity()"
+            (keydown.enter)="toggleDensity()"
+            (keydown.space)="toggleDensity(); $event.preventDefault()"
+          >
+            <cds-icon [shape]="density === 'compact' ? 'ca-compact' : 'portrait'"></cds-icon>
+          </a>
+          <clr-tooltip-content clrPosition="bottom-left" clrSize="md" *clrIfOpen>
+            Density: {{ density === 'compact' ? 'Compact' : 'Regular' }} (click to switch)
+          </clr-tooltip-content>
+        </clr-tooltip>
+      </div>
+    </clr-header>
+    <router-outlet></router-outlet>
+  </clr-main-container>
 }
 
 <router-outlet name="fullpage"></router-outlet>

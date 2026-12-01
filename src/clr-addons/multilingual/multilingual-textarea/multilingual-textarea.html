@@ -1,19 +1,19 @@
 <ng-content select="label"></ng-content>
 <div class="clr-control-container" [ngClass]="controlClasses">
-  @if (showLanguageSelector()) {
-  <clr-multilingual-selector
-    data-testid="multilingual-textarea-language-selector"
-    [disabled]="disabled"
-    [texts]="shownTexts"
-    [icons]="languageIcons"
-    [selectedLang]="selectedLang"
-    [iconOnly]="showSingleLanguageIconOnly()"
-    (selectedLangChange)="changeLanguage($event)"
-  >
-  </clr-multilingual-selector>
-  }
   <div class="clr-multi-input-wrapper">
     <div class="clr-textarea-wrapper">
+      @if (showLanguageSelector()) {
+      <clr-multilingual-selector
+        data-testid="multilingual-textarea-language-selector"
+        [disabled]="disabled"
+        [texts]="shownTexts"
+        [icons]="languageIcons"
+        [selectedLang]="selectedLang"
+        [iconOnly]="showSingleLanguageIconOnly()"
+        (selectedLangChange)="changeLanguage($event)"
+      >
+      </clr-multilingual-selector>
+      }
       <textarea
         class="clr-textarea"
         [id]="inputId"
