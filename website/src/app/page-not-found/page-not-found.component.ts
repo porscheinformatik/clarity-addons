@@ -1,5 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
+import { getXmasLogoUrl } from '../xmas-logo';
+
 @Component({
   selector: 'page-not-found',
   templateUrl: 'page-not-found.component.html',
@@ -10,5 +12,5 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   },
 })
 export class PageNotFoundComponent {
-  constructor() {}
+  logoUrl = getXmasLogoUrl() ?? 'assets/images/clarity-logo.png';
 }
