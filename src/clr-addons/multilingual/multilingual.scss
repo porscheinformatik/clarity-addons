@@ -2,6 +2,12 @@
 
 @include mixins.exports('multilingual.clr-addons') {
   .clr-multilingual {
+    --clr-multilingual-selector-width: 3.2rem;
+
+    clr-multilingual-selector.clr-multilingual-selector-icon-only {
+      --clr-multilingual-selector-width: var(--clr-base-row-height-20);
+    }
+
     .clr-control-container {
       display: flex;
     }
@@ -9,8 +15,8 @@
     .clr-multilingual-button {
       line-height: calc(var(--clr-base-row-height-20) / 2);
       height: var(--clr-base-row-height-20);
-      min-width: 3.2rem;
-      max-width: 3.2rem;
+      min-width: var(--clr-multilingual-selector-width);
+      max-width: var(--clr-multilingual-selector-width);
       --clr-btn-border-radius: calc(var(--clr-base-row-height-20) / 2);
 
       &:focus {
@@ -47,7 +53,7 @@
       &:has(> clr-multilingual-selector) {
         // button offset + button width + the field's standard left padding as gap
         .clr-input {
-          padding-left: calc(var(--clr-base-horizontal-offset-s) + 3.2rem + 0.4rem);
+          padding-left: calc(var(--clr-base-horizontal-offset-s) + var(--clr-multilingual-selector-width) + 0.4rem);
         }
       }
     }

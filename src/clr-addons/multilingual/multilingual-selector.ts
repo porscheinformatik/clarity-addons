@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, HostBinding } from '@angular/core';
 import { angleIcon, ClarityIcons, ClrDropdownModule, ClrIcon, ClrIfOpen, ClrPopoverContent } from '@clr/angular';
 import { ClrDropdownOverflowDirective } from '../dropdown/clr-dropdown-overflow.directive';
 import { KeyValuePipe } from '@angular/common';
@@ -60,6 +60,11 @@ ClarityIcons.addIcons(angleIcon);
   imports: [ClrDropdownModule, ClrIcon, ClrIfOpen, ClrPopoverContent, ClrDropdownOverflowDirective, KeyValuePipe],
 })
 export class ClrMultilingualSelector {
+  @HostBinding('class.clr-multilingual-selector-icon-only')
+  get isIconOnly(): boolean {
+    return !!this.iconOnly;
+  }
+
   @Input() disabled: boolean;
   @Input() iconOnly: boolean;
   @Input() icons: Map<string, string>;

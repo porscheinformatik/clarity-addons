@@ -453,6 +453,9 @@ describe('Multilingual Input', () => {
         By.css('[data-testid="multilingual-selector-icon-only"] cds-icon[shape="link"]')
       );
       expect(iconElement).toBeTruthy();
+
+      const selectorElement = singleFixture.debugElement.query(By.css('clr-multilingual-selector'));
+      expect(selectorElement.nativeElement.classList).toContain('clr-multilingual-selector-icon-only');
     });
 
     it('keeps dropdown selector when multiple languages are configured', () => {
@@ -461,6 +464,9 @@ describe('Multilingual Input', () => {
 
       const iconOnlyElement = fixture.debugElement.query(By.css('[data-testid="multilingual-selector-icon-only"]'));
       expect(iconOnlyElement).toBeFalsy();
+
+      const selectorElement = fixture.debugElement.query(By.css('clr-multilingual-selector'));
+      expect(selectorElement.nativeElement.classList).not.toContain('clr-multilingual-selector-icon-only');
     });
 
     it('keeps dropdown selector when selected language has an icon and multiple languages are configured', async () => {
