@@ -4,10 +4,6 @@
   .clr-multilingual {
     --clr-multilingual-selector-width: 3.2rem;
 
-    clr-multilingual-selector.clr-multilingual-selector-icon-only {
-      --clr-multilingual-selector-width: var(--clr-base-row-height-20);
-    }
-
     .clr-control-container {
       display: flex;
     }
@@ -54,6 +50,14 @@
         // button offset + button width + the field's standard left padding as gap
         .clr-input {
           padding-left: calc(var(--clr-base-horizontal-offset-s) + var(--clr-multilingual-selector-width) + 0.4rem);
+        }
+      }
+
+      &:has(> clr-multilingual-selector.clr-multilingual-selector-icon-only) {
+        --clr-multilingual-selector-width: var(--clr-base-row-height-20);
+
+        .clr-input {
+          padding-left: calc(var(--clr-base-horizontal-offset-s) + var(--clr-multilingual-selector-width) + 0.6rem);
         }
       }
     }

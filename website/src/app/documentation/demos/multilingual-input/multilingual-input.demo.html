@@ -279,8 +279,8 @@
           clrSelectedLang="EN"
           [(ngModel)]="iconsData"
           [clrLanguages]="['EN', 'DE', 'FR', 'IT']"
-          [clrLanguageIcons]="languageIcons"
-          [clrLanguageIconTooltips]="languageIconTooltips"
+          [clrLanguageIcons]="languageIconsInput"
+          [clrLanguageIconTooltips]="languageIconTooltipsInput"
         >
           <label class="clr-col-md-2">Language Icons</label>
         </clr-multilingual-input>
@@ -291,8 +291,8 @@
           clrSelectedLang="EN"
           [(ngModel)]="iconsTextareaData"
           [clrLanguages]="['EN', 'DE', 'FR', 'IT']"
-          [clrLanguageIcons]="languageIcons"
-          [clrLanguageIconTooltips]="languageIconTooltips"
+          [clrLanguageIcons]="languageIconsTextarea"
+          [clrLanguageIconTooltips]="languageIconTooltipsTextarea"
           [rows]="3"
         >
           <label class="clr-col-md-2">Language Icons Textarea</label>
@@ -305,8 +305,8 @@
           clrSelectedLang="EN"
           [(ngModel)]="singleLanguageIconsData"
           [clrLanguages]="['EN']"
-          [clrLanguageIcons]="singleLanguageIcons"
-          [clrLanguageIconTooltips]="singleLanguageIconTooltips"
+          [clrLanguageIcons]="singleLanguageInputIcons"
+          [clrLanguageIconTooltips]="singleLanguageInputIconTooltips"
         >
           <label class="clr-col-md-2">Single Language Icon</label>
         </clr-multilingual-input>
@@ -317,8 +317,8 @@
           clrSelectedLang="EN"
           [(ngModel)]="singleLanguageIconsTextareaData"
           [clrLanguages]="['EN']"
-          [clrLanguageIcons]="singleLanguageIcons"
-          [clrLanguageIconTooltips]="singleLanguageIconTooltips"
+          [clrLanguageIcons]="singleLanguageTextareaIcons"
+          [clrLanguageIconTooltips]="singleLanguageTextareaIconTooltips"
           [rows]="3"
         >
           <label class="clr-col-md-2">Single Language Icon Textarea</label>
