@@ -12,6 +12,7 @@ import {
   ClrFormsModule,
   flagIcon,
   linkIcon,
+  minusCircleIcon,
   unlinkIcon,
 } from '@clr/angular';
 import { CommonModule } from '@angular/common';
@@ -28,7 +29,7 @@ import { ClarityDocComponent } from '../clarity-doc';
 import { DocWrapper } from '../_doc-wrapper/doc-wrapper';
 import { CodeSnippet } from '../../../utils/code-snippet';
 
-ClarityIcons.addIcons(flagIcon, linkIcon, unlinkIcon);
+ClarityIcons.addIcons(flagIcon, linkIcon, minusCircleIcon, unlinkIcon);
 
 const TEMPLATE_EXAMPLE = `
 <clr-multilingual-input class="clr-col-12 clr-row" clrSelectedLang="EN" [(ngModel)]="data1"
@@ -116,28 +117,32 @@ this.templateNa2.set("FR", "texte français");
 
 const ICONS_EXAMPLE = `
 <clr-multilingual-input class="clr-col-12 clr-row" clrControlClasses="clr-col-md-5" name="iconsExample"
-  clrSelectedLang="EN" [(ngModel)]="iconsData" [clrLanguages]="['EN', 'DE', 'FR', 'IT']" [clrLanguageIcons]="languageIcons">
+  clrSelectedLang="EN" [(ngModel)]="iconsData" [clrLanguages]="['EN', 'DE', 'FR', 'IT']"
+  [clrLanguageIcons]="languageIcons" [clrLanguageIconTooltips]="languageIconTooltips">
     <label class="clr-col-md-2">Language Icons</label>
 </clr-multilingual-input>
 `;
 
 const ICONS_TEXTAREA_EXAMPLE = `
 <clr-multilingual-textarea class="clr-col-12 clr-row" clrControlClasses="clr-col-md-5" name="iconsTextareaExample"
-  clrSelectedLang="EN" [(ngModel)]="iconsTextareaData" [clrLanguages]="['EN', 'DE', 'FR', 'IT']" [clrLanguageIcons]="languageIcons" [rows]="3">
+  clrSelectedLang="EN" [(ngModel)]="iconsTextareaData" [clrLanguages]="['EN', 'DE', 'FR', 'IT']"
+  [clrLanguageIcons]="languageIcons" [clrLanguageIconTooltips]="languageIconTooltips" [rows]="3">
     <label class="clr-col-md-2">Language Icons Textarea</label>
 </clr-multilingual-textarea>
 `;
 
 const SINGLE_LANGUAGE_ICONS_EXAMPLE = `
 <clr-multilingual-input class="clr-col-12 clr-row" clrControlClasses="clr-col-md-5" name="singleLanguageIconsExample"
-  clrSelectedLang="EN" [(ngModel)]="singleLanguageIconsData" [clrLanguages]="['EN']" [clrLanguageIcons]="singleLanguageIcons">
+  clrSelectedLang="EN" [(ngModel)]="singleLanguageIconsData" [clrLanguages]="['EN']"
+  [clrLanguageIcons]="singleLanguageIcons" [clrLanguageIconTooltips]="singleLanguageIconTooltips">
     <label class="clr-col-md-2">Single Language Icon</label>
 </clr-multilingual-input>
 `;
 
 const SINGLE_LANGUAGE_ICONS_TEXTAREA_EXAMPLE = `
 <clr-multilingual-textarea class="clr-col-12 clr-row" clrControlClasses="clr-col-md-5" name="singleLanguageIconsTextareaExample"
-  clrSelectedLang="EN" [(ngModel)]="singleLanguageIconsTextareaData" [clrLanguages]="['EN']" [clrLanguageIcons]="singleLanguageIcons" [rows]="3">
+  clrSelectedLang="EN" [(ngModel)]="singleLanguageIconsTextareaData" [clrLanguages]="['EN']"
+  [clrLanguageIcons]="singleLanguageIcons" [clrLanguageIconTooltips]="singleLanguageIconTooltips" [rows]="3">
     <label class="clr-col-md-2">Single Language Icon Textarea</label>
 </clr-multilingual-textarea>
 `;
@@ -146,9 +151,11 @@ const ICONS_TS_EXAMPLE = `
 iconsData = new Map();
 iconsTextareaData = new Map();
 languageIcons = new Map<string, string>();
+languageIconTooltips = new Map<string, string>();
 singleLanguageIconsData = new Map();
 singleLanguageIconsTextareaData = new Map();
 singleLanguageIcons = new Map<string, string>();
+singleLanguageIconTooltips = new Map<string, string>();
 
 this.iconsData.set("EN", "english text");
 this.iconsData.set("DE", "deutscher text");
@@ -158,13 +165,18 @@ this.iconsTextareaData.set("EN", "english text\\nsecond line");
 this.iconsTextareaData.set("DE", "deutscher text\\nzweite zeile");
 this.iconsTextareaData.set("FR", "texte français\\ndeuxième ligne");
 this.iconsTextareaData.set("IT", "testo italiano\\nseconda riga");
-this.languageIcons.set("DE", "link");
-this.languageIcons.set("FR", "flag");
-this.languageIcons.set("EN", "unlink");
+this.languageIcons.set("DE", "flag");
+this.languageIcons.set("FR", "unlink");
+this.languageIcons.set("EN", "minus-circle");
 this.languageIcons.set("IT", "link");
+this.languageIconTooltips.set("DE", "Defined on this level");
+this.languageIconTooltips.set("FR", "Changed on this level");
+this.languageIconTooltips.set("EN", "Not defined");
+this.languageIconTooltips.set("IT", "Inherited to this level");
 this.singleLanguageIconsData.set("EN", "english text");
 this.singleLanguageIconsTextareaData.set("EN", "english text\\nsecond line");
-this.singleLanguageIcons.set("EN", "unlink");
+this.singleLanguageIcons.set("EN", "minus-circle");
+this.singleLanguageIconTooltips.set("EN", "Not defined");
 `;
 
 @Component({
@@ -218,7 +230,9 @@ export class MultilingualInputDemo extends ClarityDocComponent implements OnInit
   singleLanguageIconsData = new Map([['EN', 'english text']]);
   singleLanguageIconsTextareaData = new Map([['EN', 'english text\nsecond line']]);
   languageIcons = new Map<string, string>();
-  singleLanguageIcons = new Map<string, string>([['EN', 'link']]);
+  languageIconTooltips = new Map<string, string>();
+  singleLanguageIcons = new Map<string, string>([['EN', 'minus-circle']]);
+  singleLanguageIconTooltips = new Map<string, string>([['EN', 'Not defined']]);
   languagesNa = ['EN', 'DE'];
   languagesNa2 = ['EN', 'DE'];
 
@@ -261,9 +275,13 @@ export class MultilingualInputDemo extends ClarityDocComponent implements OnInit
     this.iconsTextareaData.set('DE', 'deutscher text\nzweite zeile');
     this.iconsTextareaData.set('FR', 'texte français\ndeuxième ligne');
     this.iconsTextareaData.set('IT', 'testo italiano\nseconda riga');
-    this.languageIcons.set('DE', 'link');
-    this.languageIcons.set('FR', 'flag');
-    this.languageIcons.set('EN', 'unlink');
+    this.languageIcons.set('DE', 'flag');
+    this.languageIcons.set('FR', 'unlink');
+    this.languageIcons.set('EN', 'minus-circle');
     this.languageIcons.set('IT', 'link');
+    this.languageIconTooltips.set('DE', 'Defined on this level');
+    this.languageIconTooltips.set('FR', 'Changed on this level');
+    this.languageIconTooltips.set('EN', 'Not defined');
+    this.languageIconTooltips.set('IT', 'Inherited to this level');
   }
 }

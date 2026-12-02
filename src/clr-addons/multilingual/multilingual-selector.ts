@@ -15,7 +15,7 @@ ClarityIcons.addIcons(angleIcon);
           data-testid="multilingual-selector-icon-only"
         >
           @if (getIconShape(selectedLang); as selectedIconShape) {
-            <cds-icon [shape]="selectedIconShape"></cds-icon>
+            <cds-icon [shape]="selectedIconShape" [attr.title]="getIconTooltip(selectedLang)"></cds-icon>
           }
         </span>
       } @else {
@@ -29,7 +29,7 @@ ClarityIcons.addIcons(angleIcon);
           >
             {{ selectedLang }}
             @if (getIconShape(selectedLang); as selectedIconShape) {
-              <cds-icon [shape]="selectedIconShape"></cds-icon>
+              <cds-icon [shape]="selectedIconShape" [attr.title]="getIconTooltip(selectedLang)"></cds-icon>
             }
             <cds-icon shape="angle" direction="down"></cds-icon>
           </button>
@@ -45,7 +45,7 @@ ClarityIcons.addIcons(angleIcon);
                   <span class="label"
                     >{{ text.key }}
                     @if (getIconShape(text.key); as iconShape) {
-                      <cds-icon [shape]="iconShape"></cds-icon>
+                      <cds-icon [shape]="iconShape" [attr.title]="getIconTooltip(text.key)"></cds-icon>
                     }</span
                   >{{ text.value }}
                 </div>
@@ -68,6 +68,7 @@ export class ClrMultilingualSelector {
   @Input() disabled: boolean;
   @Input() iconOnly: boolean;
   @Input() icons: Map<string, string>;
+  @Input() iconTooltips: Map<string, string>;
   @Input() texts: Map<string, string>;
   @Input() selectedLang: string;
   @Output() selectedLangChange = new EventEmitter<string>();
@@ -77,5 +78,16 @@ export class ClrMultilingualSelector {
       return undefined;
     }
     return this.icons.get(lang) || this.icons.get(lang.toUpperCase()) || this.icons.get(lang.toLowerCase());
+  }
+
+  getIconTooltip(lang: string): string {
+    if (!this.iconTooltips || !lang) {
+      return undefined;
+    }
+    return (
+      this.iconTooltips.get(lang) ||
+      this.iconTooltips.get(lang.toUpperCase()) ||
+      this.iconTooltips.get(lang.toLowerCase())
+    );
   }
 }

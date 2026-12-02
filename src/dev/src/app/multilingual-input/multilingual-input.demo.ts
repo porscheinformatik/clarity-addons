@@ -22,10 +22,11 @@ import {
   ClrTextareaModule,
   flagIcon,
   linkIcon,
+  minusCircleIcon,
   unlinkIcon,
 } from '@clr/angular';
 
-ClarityIcons.addIcons(flagIcon, linkIcon, unlinkIcon);
+ClarityIcons.addIcons(flagIcon, linkIcon, minusCircleIcon, unlinkIcon);
 
 @Component({
   selector: 'clr-multilingual-input-demo',
@@ -59,7 +60,9 @@ export class MultilingualInputDemo implements OnInit {
   singleLanguageIconsData = new Map([['en', 'single language text']]);
   singleLanguageIconsTextareaData = new Map([['en', 'single language textarea']]);
   languageIcons = new Map<string, string>();
-  singleLanguageIcons = new Map<string, string>([['en', 'link']]);
+  languageIconTooltips = new Map<string, string>();
+  singleLanguageIcons = new Map<string, string>([['en', 'minus-circle']]);
+  singleLanguageIconTooltips = new Map<string, string>([['en', 'Not defined']]);
   showSingleLanguage = false;
 
   exampleForm = new FormGroup({
@@ -99,12 +102,19 @@ export class MultilingualInputDemo implements OnInit {
     this.templateWithIcons.set('en', 'english text');
     this.templateWithIcons.set('de', 'deutscher text');
     this.templateWithIcons.set('fr', 'texte français');
+    this.templateWithIcons.set('it', 'testo italiano');
     this.templateTextareaWithIcons.set('en', 'english text\nsecond line');
     this.templateTextareaWithIcons.set('de', 'deutscher text\nzweite zeile');
     this.templateTextareaWithIcons.set('fr', 'texte français\ndeuxième ligne');
-    this.languageIcons.set('de', 'link');
-    this.languageIcons.set('en', 'unlink');
-    this.languageIcons.set('fr', 'flag');
+    this.templateTextareaWithIcons.set('it', 'testo italiano\nseconda riga');
+    this.languageIcons.set('de', 'flag');
+    this.languageIcons.set('en', 'minus-circle');
+    this.languageIcons.set('fr', 'unlink');
+    this.languageIcons.set('it', 'link');
+    this.languageIconTooltips.set('de', 'Defined on this level');
+    this.languageIconTooltips.set('en', 'Not defined');
+    this.languageIconTooltips.set('fr', 'Changed on this level');
+    this.languageIconTooltips.set('it', 'Inherited to this level');
 
     this.templateNA.set('en', 'Test');
     this.templateNA.set('na', 'Dont show this');
