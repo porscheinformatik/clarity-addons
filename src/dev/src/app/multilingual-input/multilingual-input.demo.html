@@ -94,7 +94,8 @@
     class="clr-col-12 clr-row"
     clrSelectedLang="en"
     [(ngModel)]="templateWithIcons"
-    [clrLanguageIcons]="languageIcons"
+    [clrLanguageIcons]="languageIconsInput"
+    [clrLanguageIconTooltips]="languageIconTooltipsInput"
     clrControlClasses="clr-col-md-9 clr-col-lg-10"
     name="templateWithIcons"
   >
@@ -104,7 +105,8 @@
     class="clr-col-12 clr-row"
     clrSelectedLang="en"
     [(ngModel)]="templateTextareaWithIcons"
-    [clrLanguageIcons]="languageIcons"
+    [clrLanguageIcons]="languageIconsTextarea"
+    [clrLanguageIconTooltips]="languageIconTooltipsTextarea"
     clrControlClasses="clr-col-md-9 clr-col-lg-10"
     name="templateTextareaWithIcons"
   >
@@ -115,7 +117,8 @@
     clrSelectedLang="en"
     [(ngModel)]="singleLanguageIconsData"
     [clrLanguages]="['en']"
-    [clrLanguageIcons]="singleLanguageIcons"
+    [clrLanguageIcons]="singleLanguageInputIcons"
+    [clrLanguageIconTooltips]="singleLanguageInputIconTooltips"
     clrControlClasses="clr-col-md-9 clr-col-lg-10"
     name="singleLanguageIcons"
   >
@@ -126,7 +129,8 @@
     clrSelectedLang="en"
     [(ngModel)]="singleLanguageIconsTextareaData"
     [clrLanguages]="['en']"
-    [clrLanguageIcons]="singleLanguageIcons"
+    [clrLanguageIcons]="singleLanguageTextareaIcons"
+    [clrLanguageIconTooltips]="singleLanguageTextareaIconTooltips"
     clrControlClasses="clr-col-md-9 clr-col-lg-10"
     name="singleLanguageIconsTextarea"
   >

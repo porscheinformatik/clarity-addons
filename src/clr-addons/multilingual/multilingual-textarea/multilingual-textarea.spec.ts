@@ -145,6 +145,41 @@ class TestComponentWithIcons implements OnInit {
       [clrSelectedLang]="selectedLang"
       [clrLanguages]="languages"
       [clrLanguageIcons]="icons"
+      [clrLanguageIconTooltips]="iconTooltips"
+      [(ngModel)]="data"
+      name="test"
+    >
+      <label>Test</label>
+    </clr-multilingual-textarea>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClarityModule, FormsModule, ClrMultilingualTextarea, ClrRequiredOneMultilang, ClrRequiredAllMultilang],
+})
+class TestComponentWithIconTooltips implements OnInit {
+  selectedLang = 'EN';
+  languages = ['EN', 'DE'];
+  data = new Map();
+  icons = new Map<string, string>([
+    ['EN', 'link'],
+    ['DE', 'flag'],
+  ]);
+  iconTooltips = new Map<string, string>([
+    ['EN', 'Inherited'],
+    ['DE', 'No translations'],
+  ]);
+
+  ngOnInit(): void {
+    this.data.set('EN', 'english text');
+    this.data.set('DE', 'deutscher text');
+  }
+}
+
+@Component({
+  template: `
+    <clr-multilingual-textarea
+      [clrSelectedLang]="selectedLang"
+      [clrLanguages]="languages"
+      [clrLanguageIcons]="icons"
       [(ngModel)]="data"
       name="test"
     >
@@ -159,6 +194,34 @@ class TestComponentSingleLanguageWithIcon implements OnInit {
   languages = ['EN'];
   data = new Map();
   icons = new Map<string, string>([['EN', 'link']]);
+
+  ngOnInit(): void {
+    this.data.set('EN', 'english text');
+  }
+}
+
+@Component({
+  template: `
+    <clr-multilingual-textarea
+      [clrSelectedLang]="selectedLang"
+      [clrLanguages]="languages"
+      [clrLanguageIcons]="icons"
+      [clrLanguageIconTooltips]="iconTooltips"
+      [(ngModel)]="data"
+      name="test"
+    >
+      <label>Test</label>
+    </clr-multilingual-textarea>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ClarityModule, FormsModule, ClrMultilingualTextarea, ClrRequiredOneMultilang, ClrRequiredAllMultilang],
+})
+class TestComponentSingleLanguageWithIconTooltip implements OnInit {
+  selectedLang = 'EN';
+  languages = ['EN'];
+  data = new Map();
+  icons = new Map<string, string>([['EN', 'link']]);
+  iconTooltips = new Map<string, string>([['EN', 'Inherited']]);
 
   ngOnInit(): void {
     this.data.set('EN', 'english text');
@@ -477,6 +540,28 @@ describe('Multilingual Textarea', () => {
       expect(iconElement).toBeTruthy();
     });
 
+    it('renders configured tooltip for selected and dropdown language icons', async () => {
+      const tooltipFixture = TestBed.createComponent(TestComponentWithIconTooltips);
+      tooltipFixture.detectChanges();
+      await tooltipFixture.whenStable();
+      tooltipFixture.detectChanges();
+
+      const selectedIcon = tooltipFixture.debugElement.query(
+        By.css('[data-testid="multilingual-selector-trigger"] cds-icon[shape="link"]')
+      )?.nativeElement as HTMLElement;
+      expect(selectedIcon.getAttribute('title')).toBe('Inherited');
+
+      const trigger = tooltipFixture.debugElement.query(By.css('[data-testid="multilingual-selector-trigger"]'))
+        ?.nativeElement as HTMLButtonElement;
+      trigger.click();
+      tooltipFixture.detectChanges();
+
+      const optionIcon = tooltipFixture.debugElement.query(
+        By.css('.clr-multilingual-dd-entry .label cds-icon[shape="flag"]')
+      )?.nativeElement as HTMLElement;
+      expect(optionIcon.getAttribute('title')).toBe('No translations');
+    });
+
     it('renders icon-only selector when only one language is configured', () => {
       const singleFixture = TestBed.createComponent(TestComponentSingleLanguageWithIcon);
       singleFixture.detectChanges();
@@ -494,6 +579,21 @@ describe('Multilingual Textarea', () => {
         By.css('[data-testid="multilingual-selector-icon-only"] cds-icon[shape="link"]')
       );
       expect(iconElement).toBeTruthy();
+
+      const selectorElement = singleFixture.debugElement.query(By.css('clr-multilingual-selector'));
+      expect(selectorElement.nativeElement.classList).toContain('clr-multilingual-selector-icon-only');
+    });
+
+    it('renders configured tooltip in icon-only mode', async () => {
+      const iconOnlyFixture = TestBed.createComponent(TestComponentSingleLanguageWithIconTooltip);
+      iconOnlyFixture.detectChanges();
+      await iconOnlyFixture.whenStable();
+      iconOnlyFixture.detectChanges();
+
+      const icon = iconOnlyFixture.debugElement.query(
+        By.css('[data-testid="multilingual-selector-icon-only"] cds-icon[shape="link"]')
+      )?.nativeElement as HTMLElement;
+      expect(icon.getAttribute('title')).toBe('Inherited');
     });
 
     it('keeps dropdown selector when multiple languages are configured', () => {
@@ -502,6 +602,9 @@ describe('Multilingual Textarea', () => {
 
       const iconOnlyElement = fixture.debugElement.query(By.css('[data-testid="multilingual-selector-icon-only"]'));
       expect(iconOnlyElement).toBeFalsy();
+
+      const selectorElement = fixture.debugElement.query(By.css('clr-multilingual-selector'));
+      expect(selectorElement.nativeElement.classList).not.toContain('clr-multilingual-selector-icon-only');
     });
 
     it('keeps dropdown selector when selected language has an icon and multiple languages are configured', async () => {
