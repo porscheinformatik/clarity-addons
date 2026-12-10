@@ -16,6 +16,7 @@ import { toChartColor } from '../utils';
 import { ChartLegendItem, ChartLegendComponent } from '../chart-legend/chart-legend.component';
 import { XYChartPoint, XYChartSeries, XYChartValue } from '../shared/xy-chart.types';
 import { renderDots } from '../shared/d3-dots';
+import { mergeXKeys } from '../shared/merge-x-keys';
 import { drawXYAxes, styleGridLines } from '../shared/d3-chart-axes';
 import { ChartBase } from '../shared/chart-base';
 import { WindowResizeDirective } from '../directives/window-resize.directive';
@@ -133,7 +134,7 @@ export class AreaChartComponent extends ChartBase<AreaChartSelectedPoint> implem
     const width = containerWidth - effectiveLeft - this.MARGIN.right;
     const height = containerHeight - this.MARGIN.top - (this.MARGIN.bottom + extraBottom);
 
-    const xKeys = [...new Set(this.series().flatMap(s => s.data.map(d => d.x)))];
+    const xKeys = mergeXKeys(this.series());
     const xLabelMap = new Map<string, string>();
     this.series().forEach(s => s.data.forEach(d => xLabelMap.set(d.x, d.xLabel ?? d.x)));
 

@@ -16,6 +16,7 @@ import { toChartColor } from '../utils';
 import { ChartLegendItem, ChartLegendComponent } from '../chart-legend/chart-legend.component';
 import { computeYTickFormat, computeYTickValues, drawXYAxes, styleGridLines } from '../shared/d3-chart-axes';
 import { ChartBase } from '../shared/chart-base';
+import { mergeXKeys } from '../shared/merge-x-keys';
 import { WindowResizeDirective } from '../directives/window-resize.directive';
 import { ChartTooltipComponent } from '../chart-tooltip/chart-tooltip.component';
 import { OutsideClickDirective } from '../directives/outside-click.directive';
@@ -194,10 +195,8 @@ export class ComboChartComponent extends ChartBase<SelectedComboItem> implements
     const width = cw - effectiveLeft - this.MARGIN.right - extraRight;
     const height = ch - this.MARGIN.top - (this.MARGIN.bottom + extraBottom);
 
-    // Collect all unique X keys preserving order
-    const allBarKeys = this.barSeries().flatMap(s => s.data.map(d => d.x));
-    const allLineKeys = this.lineSeries().flatMap(s => s.data.map(d => d.x));
-    const xKeys = [...new Set([...allBarKeys, ...allLineKeys])];
+    // Collect all unique X keys while preserving the order of every series
+    const xKeys = mergeXKeys([...this.barSeries(), ...this.lineSeries()]);
 
     // Build X-label map
     const xLabelMap = new Map<string, string>();

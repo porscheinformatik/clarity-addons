@@ -26,6 +26,7 @@ import { toChartColor } from '../utils';
 import { ChartLegendItem, ChartLegendComponent } from '../chart-legend/chart-legend.component';
 import { XYChartPoint, XYChartSeries, XYChartValue } from '../shared/xy-chart.types';
 import { renderDots } from '../shared/d3-dots';
+import { mergeXKeys } from '../shared/merge-x-keys';
 import { drawXYAxes, styleGridLines } from '../shared/d3-chart-axes';
 import { ChartBase } from '../shared/chart-base';
 import { WindowResizeDirective } from '../directives/window-resize.directive';
@@ -154,8 +155,8 @@ export class LineChartComponent extends ChartBase<LineChartSelectedPoint> implem
     const width = containerWidth - effectiveLeft - this.MARGIN.right;
     const height = containerHeight - (this.MARGIN.top + extraTop) - (this.MARGIN.bottom + extraBottom);
 
-    // Collect all unique X keys in the order they appear across all series
-    const xKeys = [...new Set(this.series().flatMap(s => s.data.map(d => d.x)))];
+    // Collect all unique X keys while preserving the order of every series
+    const xKeys = mergeXKeys(this.series());
     // Build a display-label map
     const xLabelMap = new Map<string, string>();
     this.series().forEach(s => s.data.forEach(d => xLabelMap.set(d.x, d.xLabel ?? d.x)));
