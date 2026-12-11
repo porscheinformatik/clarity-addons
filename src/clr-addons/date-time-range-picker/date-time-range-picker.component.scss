@@ -51,7 +51,7 @@
 
 .dtrp-layout {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .dtrp-main {
@@ -61,11 +61,11 @@
 
 .dtrp-body {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .dtrp-options {
-  flex: 0 0 7rem;
+  flex: 0 0 9.5rem;
   align-self: stretch;
   margin: 0;
   padding: 0.25rem 0;
@@ -112,7 +112,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  min-width: 14rem;
+  min-width: 15rem;
 }
 
 .dtrp-picker {
@@ -121,9 +121,9 @@
 
 .dtrp-times {
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
   border-left: 1px solid var(--cds-alias-object-border-color);
-  padding-left: 0.75rem;
+  padding-left: 1rem;
 }
 
 .dtrp-time-title {
@@ -166,7 +166,7 @@
 
 clr-date-time-clock {
   display: block;
-  width: 7.5rem;
+  width: 9rem;
   margin-top: 0.4rem;
 
   ::ng-deep {
