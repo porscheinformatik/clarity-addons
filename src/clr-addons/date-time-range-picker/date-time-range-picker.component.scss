@@ -42,10 +42,21 @@
   box-shadow: 0 0.125rem 0.5rem var(--cds-alias-object-shadow-300);
 
   // one blue for calendar and clock
-  --clr-calendar-active-cell-background-color: var(--cds-alias-status-info);
-  --clr-calendar-active-focus-cell-background-color: var(--cds-alias-status-info);
-  --clr-calendar-btn-picker-trigger-color: var(--cds-alias-status-info);
-  --clr-calendar-btn-color: var(--cds-alias-status-info);
+  --clr-calendar-active-cell-background-color: var(--cds-alias-status-primary);
+  --clr-calendar-active-focus-cell-background-color: var(--cds-alias-status-primary);
+  --clr-calendar-btn-picker-trigger-color: var(--cds-alias-status-primary);
+  --clr-calendar-btn-color: var(--cds-alias-status-primary);
+  --clr-calendar-range-cell-background-color: var(--cds-alias-status-primary-tint);
+}
+
+.dtrp-layout {
+  display: flex;
+  gap: 1rem;
+}
+
+.dtrp-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .dtrp-body {
@@ -81,7 +92,7 @@
   }
 
   &.active {
-    background: var(--cds-alias-object-interaction-background-selected);
+    background: var(--cds-alias-status-primary-tint);
     color: var(--cds-alias-typography-color-400);
 
     &::before {
@@ -92,7 +103,7 @@
       bottom: 0.3rem;
       width: 0.2rem;
       border-radius: 0.1rem;
-      background: var(--cds-alias-status-info);
+      background: var(--cds-alias-status-primary);
     }
   }
 }
@@ -148,7 +159,7 @@
 
   &.active,
   &:focus {
-    border-bottom: 2px solid var(--cds-alias-status-info);
+    border-bottom: 2px solid var(--cds-alias-status-primary);
     margin-bottom: 0;
   }
 }
@@ -174,16 +185,16 @@ clr-date-time-clock {
     }
 
     .clock-hand {
-      stroke: var(--cds-alias-status-info);
+      stroke: var(--cds-alias-status-primary);
       stroke-width: 3;
     }
 
     .clock-center {
-      fill: var(--cds-alias-status-info);
+      fill: var(--cds-alias-status-primary);
     }
 
     .clock-knob {
-      fill: var(--cds-alias-status-info);
+      fill: var(--cds-alias-status-primary);
     }
 
     .clock-label {
