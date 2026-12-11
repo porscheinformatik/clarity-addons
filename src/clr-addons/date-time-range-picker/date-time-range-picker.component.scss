@@ -55,32 +55,45 @@
 
 .dtrp-options {
   flex: 0 0 9.5rem;
+  align-self: stretch;
   margin: 0;
-  padding: 0 0.6rem 0 0;
+  padding: 0.25rem 0;
   list-style: none;
-  border-right: 1px solid var(--cds-alias-object-border-color);
+  background: var(--cds-alias-object-container-background-tint);
+  border-radius: 0.125rem;
 }
 
 .dtrp-option {
+  position: relative;
   display: block;
   width: 100%;
   border: 0;
-  border-radius: 0.125rem;
   background: transparent;
   cursor: pointer;
   font: inherit;
   text-align: left;
-  padding: 0.3rem 0.5rem;
-  color: var(--cds-alias-object-interaction-color);
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  color: var(--cds-alias-typography-color-300);
 
   &:hover {
     background: var(--cds-alias-object-interaction-background-hover);
+    color: var(--cds-alias-typography-color-400);
   }
 
   &.active {
     background: var(--cds-alias-object-interaction-background-selected);
-    color: var(--cds-alias-status-info);
-    font-weight: 600;
+    color: var(--cds-alias-typography-color-400);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.15rem;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      width: 0.2rem;
+      border-radius: 0.1rem;
+      background: var(--cds-alias-status-info);
+    }
   }
 }
 
