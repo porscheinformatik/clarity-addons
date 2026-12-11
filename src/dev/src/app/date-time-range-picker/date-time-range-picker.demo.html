@@ -14,6 +14,9 @@
 <h3>With presets</h3>
 <clr-date-time-range-picker [(ngModel)]="rangePresets" [rangeOptions]="rangeOptions" />
 
+<h3>With presets including times</h3>
+<clr-date-time-range-picker [(ngModel)]="rangeShift" [rangeOptions]="shiftOptions" [hour12]="false" />
+
 <h3>Reactive forms, min/max (2026)</h3>
 <clr-date-time-range-picker [formControl]="control" [min]="min" [max]="max" />
 <p>{{ control.value?.start | date: 'medium' }} - {{ control.value?.end | date: 'medium' }}</p>

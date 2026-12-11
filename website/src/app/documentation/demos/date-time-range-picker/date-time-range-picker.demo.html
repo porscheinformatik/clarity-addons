@@ -343,6 +343,17 @@
     <clr-code-snippet [clrCode]="presetsDemo"></clr-code-snippet>
     <clr-code-snippet [clrCode]="presetsTsDemo"></clr-code-snippet>
 
+    <h3>Presets with times</h3>
+    <p>
+      Presets carry the times of day as well. These shift presets set the From and To time; the night shift ends on the
+      next day.
+    </p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="rangeShift" [rangeOptions]="shiftOptions" [hour12]="false" />
+    </div>
+    <clr-code-snippet [clrCode]="presetsTimeDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="presetsTimeTsDemo"></clr-code-snippet>
+
     <h3>Disabled</h3>
     <p>Disable the form control to prevent opening the popover and editing the text.</p>
     <div class="demo-block">

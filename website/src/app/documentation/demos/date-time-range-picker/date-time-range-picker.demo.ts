@@ -77,6 +77,25 @@ rangeOptions: ClrDateTimeRangeOption[] = [
 ];
 `;
 
+const PRESETS_TIME_DEMO = `
+<clr-date-time-range-picker [(ngModel)]="rangeShift" [rangeOptions]="shiftOptions" [hour12]="false" />
+`;
+
+const PRESETS_TIME_TS_DEMO = `
+const todayBetween = (fromHour: number, toHour: number): [Date, Date] => {
+  const now = new Date();
+  const day = (offset: number, hour: number) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, 0, 0);
+  return [day(0, fromHour), day(toHour <= fromHour ? 1 : 0, toHour)];
+};
+
+shiftOptions: ClrDateTimeRangeOption[] = [
+  { label: 'Early shift (06-14)', value: todayBetween(6, 14) },
+  { label: 'Late shift (14-22)', value: todayBetween(14, 22) },
+  { label: 'Night shift (22-06)', value: todayBetween(22, 6) },
+];
+`;
+
 const DISABLED_DEMO = `
 <clr-date-time-range-picker [formControl]="disabledControl" />
 `;
@@ -112,6 +131,14 @@ const lastDays = (days: number): [Date, Date] => {
   ];
 };
 
+/** Today from one time to another; the end moves to the next day when it is before the start. */
+const todayBetween = (fromHour: number, toHour: number): [Date, Date] => {
+  const now = new Date();
+  const day = (offset: number, hour: number) =>
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, 0, 0);
+  return [day(0, fromHour), day(toHour <= fromHour ? 1 : 0, toHour)];
+};
+
 @Component({
   selector: 'clr-date-time-range-picker-demo',
   templateUrl: './date-time-range-picker.demo.html',
@@ -135,6 +162,12 @@ export class DateTimeRangePickerDemo extends ClarityDocComponent {
   rangeMinMax: DateTimeRange | null = null;
   rangeProgrammatic: DateTimeRange | null = null;
   rangePresets: DateTimeRange | null = null;
+  rangeShift: DateTimeRange | null = null;
+  shiftOptions: ClrDateTimeRangeOption[] = [
+    { label: 'Early shift (06-14)', value: todayBetween(6, 14) },
+    { label: 'Late shift (14-22)', value: todayBetween(14, 22) },
+    { label: 'Night shift (22-06)', value: todayBetween(22, 6) },
+  ];
   rangeOptions: ClrDateTimeRangeOption[] = [
     { label: 'Today', value: lastDays(0) },
     { label: 'Last 7 days', value: lastDays(6) },
@@ -161,6 +194,8 @@ export class DateTimeRangePickerDemo extends ClarityDocComponent {
   reactiveTsDemo = REACTIVE_TS_DEMO;
   presetsDemo = PRESETS_DEMO;
   presetsTsDemo = PRESETS_TS_DEMO;
+  presetsTimeDemo = PRESETS_TIME_DEMO;
+  presetsTimeTsDemo = PRESETS_TIME_TS_DEMO;
   disabledDemo = DISABLED_DEMO;
   disabledTsDemo = DISABLED_TS_DEMO;
   programmaticDemo = PROGRAMMATIC_DEMO;
