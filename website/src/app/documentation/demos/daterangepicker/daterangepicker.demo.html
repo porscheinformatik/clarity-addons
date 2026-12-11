@@ -2,6 +2,20 @@
   <article>
     <h5 class="component-summary">DateRangePicker is a popover control for picking a date range value for an input.</h5>
 
+    <clr-alert [clrAlertType]="'warning'" [clrAlertClosable]="false">
+      <clr-alert-item>
+        <span class="alert-text">
+          Deprecated: Clarity now ships its own
+          <a href="https://clarity.design/documentation/date-range-picker" target="_blank" rel="noopener"
+            >DateRangePicker</a
+          >
+          (<code class="clr-code">clr-date-range-container</code>). Please use it for new code and migrate existing
+          usages. If you also need a time of day, use the
+          <code class="clr-code">clr-date-time-range-picker</code> instead.
+        </span>
+      </clr-alert-item>
+    </clr-alert>
+
     <div id="design-guidelines">
       <h2>Usage</h2>
       <p>

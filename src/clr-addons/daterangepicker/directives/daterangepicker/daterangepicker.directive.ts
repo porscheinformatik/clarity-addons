@@ -26,6 +26,8 @@ import { TimeModel } from '../../models/time.model';
 
 /**
  * Daterangepicker.
+ *
+ * @deprecated Use the Clarity DateRangePicker (`clr-date-range-container`) instead. If a time of day is needed, use `clr-date-time-range-picker`.
  */
 @Directive({ selector: '[clrDaterangepicker]' })
 export class ClrDaterangepickerDirective implements OnInit, OnDestroy, ControlValueAccessor {
