@@ -8,7 +8,9 @@ import {
   Output,
   ViewChild,
   ChangeDetectionStrategy,
+  TemplateRef,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { ClrCommonStringsService, ClrDatagridFilter, ClrDatagridFilterInterface, ClrInputModule } from '@clr/angular';
 import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -23,11 +25,14 @@ export const CLR_STRING_FILTER_DEBOUNCE_MS = 500;
   templateUrl: './string-filter.component.html',
   styleUrls: ['./string-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrFilterClearButtonComponent, ClrInputModule, FormsModule],
+  imports: [NgTemplateOutlet, ClrFilterClearButtonComponent, ClrInputModule, FormsModule],
 })
 export class ClrStringFilterComponent<T extends { [key: string]: any }>
   implements ClrDatagridFilterInterface<T>, OnDestroy, AfterViewInit
 {
+  /** Template of the filter UI, so it can be rendered elsewhere (e.g. in the filter manager). */
+  @ViewChild('filterContent', { static: true }) readonly filterTemplate: TemplateRef<unknown>;
+
   @ViewChild('input', { static: false }) private inputRef: ElementRef<HTMLInputElement>;
 
   private nestedProp: NestedProperty;

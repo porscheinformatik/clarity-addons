@@ -1,0 +1,221 @@
+<h2>Datagrid filter manager and custom views</h2>
+
+<h3>1. Filter manager only</h3>
+<p>Lists the filters that currently have a value.</p>
+<clr-datagrid
+  [clrStatePersistenceKey]="{key:'datagrid.demo.filterManager.basic', serverDriven: false}"
+  [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+>
+  <clr-dg-action-bar>
+    <clr-datagrid-filter-manager></clr-datagrid-filter-manager>
+  </clr-dg-action-bar>
+  <clr-dg-column [clrDgField]="'stringCol'" [clrDgSortBy]="'stringCol'">
+    String
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="stringCol"></clr-string-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" [clrDgSortBy]="'numericCol'" clrDgColType="number">
+    Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'enumCol'" [clrDgSortBy]="'enumCol'">
+    Enum
+    <clr-dg-filter>
+      <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+
+  <clr-dg-row *clrDgItems="let item of allFiltersData$ | async" [clrDgItem]="item">
+    <clr-dg-cell>{{ item.stringCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination [clrDgPageSize]="5">
+      <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Entries per page</clr-dg-page-size>
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>
+
+<h3>2. Predefined filters (sticky)</h3>
+<p>String and enum filters are always listed, even without a value.</p>
+<clr-datagrid
+  [clrStatePersistenceKey]="{key:'datagrid.demo.filterManager.sticky', serverDriven: false}"
+  [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+>
+  <clr-dg-action-bar>
+    <clr-datagrid-filter-manager [clrStickyFilters]="['stringCol', 'enumCol']"></clr-datagrid-filter-manager>
+  </clr-dg-action-bar>
+  <clr-dg-column [clrDgField]="'stringCol'" [clrDgSortBy]="'stringCol'">
+    String
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="stringCol"></clr-string-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" [clrDgSortBy]="'numericCol'" clrDgColType="number">
+    Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'enumCol'" [clrDgSortBy]="'enumCol'">
+    Enum
+    <clr-dg-filter>
+      <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+
+  <clr-dg-row *clrDgItems="let item of allFiltersData$ | async" [clrDgItem]="item">
+    <clr-dg-cell>{{ item.stringCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination [clrDgPageSize]="5">
+      <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Entries per page</clr-dg-page-size>
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>
+
+<h3>3. Predefined views</h3>
+<p>Views with filters, sorting and page size defined by the app.</p>
+<clr-datagrid
+  [clrStatePersistenceKey]="{key:'datagrid.demo.filterManager.predefined', serverDriven: false}"
+  [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+>
+  <clr-dg-action-bar>
+    <clr-datagrid-filter-manager></clr-datagrid-filter-manager>
+    <clr-datagrid-custom-views [clrPredefinedViews]="predefinedViews"></clr-datagrid-custom-views>
+  </clr-dg-action-bar>
+  <clr-dg-column [clrDgField]="'stringCol'" [clrDgSortBy]="'stringCol'">
+    String
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="stringCol"></clr-string-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" [clrDgSortBy]="'numericCol'" clrDgColType="number">
+    Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'enumCol'" [clrDgSortBy]="'enumCol'">
+    Enum
+    <clr-dg-filter>
+      <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+
+  <clr-dg-row *clrDgItems="let item of allFiltersData$ | async" [clrDgItem]="item">
+    <clr-dg-cell>{{ item.stringCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination [clrDgPageSize]="5">
+      <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Entries per page</clr-dg-page-size>
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>
+
+<h3>4. Custom views storage</h3>
+<p>User views are stored by a custom ClrCustomViewsStorage (in memory, lost on reload).</p>
+<clr-datagrid
+  [clrStatePersistenceKey]="{key:'datagrid.demo.filterManager.storage', serverDriven: false}"
+  [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+>
+  <clr-dg-action-bar>
+    <clr-datagrid-custom-views [clrCustomViewsStorage]="storage"></clr-datagrid-custom-views>
+  </clr-dg-action-bar>
+  <clr-dg-column [clrDgField]="'stringCol'" [clrDgSortBy]="'stringCol'">
+    String
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="stringCol"></clr-string-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" [clrDgSortBy]="'numericCol'" clrDgColType="number">
+    Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'enumCol'" [clrDgSortBy]="'enumCol'">
+    Enum
+    <clr-dg-filter>
+      <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+
+  <clr-dg-row *clrDgItems="let item of allFiltersData$ | async" [clrDgItem]="item">
+    <clr-dg-cell>{{ item.stringCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination [clrDgPageSize]="5">
+      <clr-dg-page-size [clrPageSizeOptions]="[5,10,20]">Entries per page</clr-dg-page-size>
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>
+
+<h3>5. All filter types (custom filter, sticky filters and views)</h3>
+<clr-datagrid
+  [clrStatePersistenceKey]="{key:'datagrid.demo.statePersistence.allFilters', serverDriven: false, persistColumnWidths: true}"
+  [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+>
+  <clr-dg-action-bar>
+    <clr-datagrid-filter-manager [clrStickyFilters]="['stringCol', 'numericCol']"></clr-datagrid-filter-manager>
+    <clr-datagrid-custom-views [clrPredefinedViews]="customViews"></clr-datagrid-custom-views>
+  </clr-dg-action-bar>
+  <clr-dg-column [clrDgField]="'stringCol'" [clrDgSortBy]="'stringCol'">
+    <ng-template clrDgHideableColumn>String</ng-template>
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="stringCol"></clr-string-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" [clrDgSortBy]="'numericCol'" clrDgColType="number">
+    <ng-template clrDgHideableColumn>Numeric</ng-template>
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'dateCol'" [clrDgSortBy]="'dateCol'">
+    <ng-template clrDgHideableColumn>Date</ng-template>
+    <clr-dg-filter>
+      <clr-date-filter clrProperty="dateCol"></clr-date-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'enumCol'" [clrDgSortBy]="'enumCol'">
+    <ng-template clrDgHideableColumn>Enum</ng-template>
+    <clr-dg-filter>
+      <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+  <clr-dg-column [clrDgField]="'flagCol'">
+    <ng-template clrDgHideableColumn>Flag (custom)</ng-template>
+    <clr-dg-filter>
+      <demo-flag-filter clrProperty="flagCol"></demo-flag-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
+
+  <clr-dg-row *clrDgItems="let item of allFiltersData$ | async" [clrDgItem]="item">
+    <clr-dg-cell>{{ item.stringCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.dateCol | date }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+    <clr-dg-cell>{{ item.flagCol ? 'Yes' : 'No' }}</clr-dg-cell>
+  </clr-dg-row>
+
+  <clr-dg-footer>
+    <clr-dg-pagination [clrDgPageSize]="10">
+      <clr-dg-page-size [clrPageSizeOptions]="[10,20,50,100]">Entries per page</clr-dg-page-size>
+    </clr-dg-pagination>
+  </clr-dg-footer>
+</clr-datagrid>

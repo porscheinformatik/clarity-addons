@@ -8,7 +8,9 @@ import {
   Output,
   ViewChild,
   ChangeDetectionStrategy,
+  TemplateRef,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ClrCommonStringsService,
   ClrDatagridFilter,
@@ -35,11 +37,14 @@ interface FilterInputChange {
   templateUrl: './numeric-filter.component.html',
   styleUrls: ['./numeric-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrFilterClearButtonComponent, ClrNumberInputModule, FormsModule],
+  imports: [NgTemplateOutlet, ClrFilterClearButtonComponent, ClrNumberInputModule, FormsModule],
 })
 export class ClrNumericFilterComponent<T extends { [key: string]: any }>
   implements ClrDatagridFilterInterface<T>, OnDestroy, AfterViewInit
 {
+  /** Template of the filter UI, so it can be rendered elsewhere (e.g. in the filter manager). */
+  @ViewChild('filterContent', { static: true }) readonly filterTemplate: TemplateRef<unknown>;
+
   @ViewChild('lowInputEl', { static: false }) private lowInputElRef: ElementRef<HTMLInputElement>;
 
   private nestedProp: NestedProperty;
@@ -102,6 +107,15 @@ export class ClrNumericFilterComponent<T extends { [key: string]: any }>
     this.pendingLow = low;
     this.pendingHigh = high;
     this.applyValue(low, high, false);
+  }
+
+  // Restoring a persisted filter state assigns low and high separately.
+  public set low(low: number | null) {
+    this.value = [low, this._high];
+  }
+
+  public set high(high: number | null) {
+    this.value = [this._low, high];
   }
 
   public get value(): [number | null, number | null] {

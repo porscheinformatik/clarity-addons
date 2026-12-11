@@ -1,0 +1,104 @@
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.custom-views-popover {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  min-width: 14rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0;
+  background: var(--cds-alias-object-container-background, #fff);
+  border: 1px solid var(--cds-alias-object-border-color, #ccc);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-views-section {
+  padding: 0 1rem;
+  font-weight: 600;
+}
+
+.custom-views-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 1rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+
+  &:hover {
+    background: var(--cds-alias-object-interaction-background-hover, #eee);
+  }
+
+  &.expanded {
+    background: var(--cds-alias-object-interaction-background-hover, #e8f4f8);
+    box-shadow: inset 3px 0 0 var(--cds-alias-status-info, #0072a3);
+  }
+}
+
+.custom-views-submenu {
+  position: absolute;
+  top: 3rem;
+  right: 100%;
+  min-width: 8rem;
+  margin-right: 0.25rem;
+  padding: 0.5rem 0;
+  background: var(--cds-alias-object-container-background, #fff);
+  border: 1px solid var(--cds-alias-object-border-color, #ccc);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.custom-views-submenu.flyout-right {
+  right: auto;
+  left: 100%;
+  margin-right: 0;
+  margin-left: 0.25rem;
+}
+
+.custom-views-separator {
+  margin: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--cds-alias-object-border-color, #ccc);
+}
+
+.custom-views-indent {
+  padding-left: 1.5rem;
+}
+
+.custom-views-dialog-field {
+  position: relative;
+  display: inline-block;
+}
+
+.custom-views-dialog-name {
+  padding-right: 1.5rem;
+}
+
+// the native arrow stays clickable but invisible, the Clarity chevron is drawn below it
+.custom-views-dialog-name::-webkit-calendar-picker-indicator {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.5rem;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-views-dialog-chevron {
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  right: 0.25rem;
+  pointer-events: none;
+}

@@ -18,6 +18,7 @@ import {
   ClrDatagridComparatorInterface,
   ClrDatagridFilter,
   ClrDatagridFilterInterface,
+  ClrDatagridHideableColumn,
   ClrDatagridPagination,
   ClrDatagridSortOrder,
   ClrDatagridStateInterface,
@@ -74,6 +75,7 @@ export class StatePersistenceKeyDirective implements AfterContentInit, OnDestroy
   destroy$ = new Subject<void>();
 
   private readonly datagrid = inject(ClrDatagrid);
+  private readonly hideableColumns = new Map<string, ClrDatagridHideableColumn>();
   private readonly reorderDirective = inject(DatagridColumnReorderDirective, { optional: true });
 
   ngAfterContentInit() {
@@ -143,6 +145,166 @@ export class StatePersistenceKeyDirective implements AfterContentInit, OnDestroy
     if (savedState?.currentPage) {
       this.pagination.page.current = savedState.currentPage;
     }
+  }
+
+  /**
+   * Registers a hideable column, so its hidden state is part of the snapshot.
+   */
+  registerHideableColumn(field: string, column: ClrDatagridHideableColumn): void {
+    this.hideableColumns.set(field, column);
+  }
+
+  unregisterHideableColumn(field: string, column: ClrDatagridHideableColumn): void {
+    if (this.hideableColumns.get(field) === column) {
+      this.hideableColumns.delete(field);
+    }
+  }
+
+  /**
+   * Returns a serializable snapshot of the current datagrid state:
+   * filters, sorting, page size, column order, hidden columns and (if enabled) column widths.
+   */
+  getSnapshot(): ClrDatagridStatePersistenceModel {
+    const snapshot: ClrDatagridStatePersistenceModel = {
+      pageSize: this.pagination?.page?.size,
+      currentPage: 1,
+      columns: {},
+    };
+    const column = (name: string) => (snapshot.columns[name] ||= {});
+
+    const sortedColumn = this.datagrid.columns.find(col => col.sortOrder !== ClrDatagridSortOrder.UNSORTED);
+    const sortBy = sortedColumn ? this.getSortProperty(sortedColumn.sortBy) : undefined;
+    if (sortBy) {
+      snapshot.sortBy = sortBy;
+      snapshot.sortReverse = sortedColumn.sortOrder === ClrDatagridSortOrder.DESC;
+    }
+
+    this.getAllFilters().forEach(({ name, filter }) => {
+      if (filter.isActive()) {
+        column(name).filterValue = this.enrichFilterValue((filter.state ?? filter) as Record<string, unknown>);
+      }
+    });
+
+    this.datagrid.columns.forEach(col => {
+      if (col.field && this.hideableColumns.has(col.field)) {
+        column(col.field).hidden = col.isHidden;
+      }
+    });
+
+    this.reorderDirective?.columnDefinitions?.forEach(({ name }, index) => (column(name).order = index));
+
+    if (this.options.persistColumnWidths) {
+      this.gridColumns?.forEach((col, i) => {
+        const width = this.gridColumnRefs.get(i)?.nativeElement?.style?.width;
+        if (col.field && width && width !== '0px') {
+          column(col.field).width = width;
+        }
+      });
+    }
+
+    return JSON.parse(JSON.stringify(snapshot));
+  }
+
+  /**
+   * Applies a snapshot (see getSnapshot) to the datagrid. Filters not contained in the snapshot are cleared.
+   * The applied state is persisted the same way as manual changes.
+   */
+  applySnapshot(snapshot: ClrDatagridStatePersistenceModel): void {
+    const state: ClrDatagridStatePersistenceModel = JSON.parse(JSON.stringify(snapshot ?? {}));
+    const columns = state.columns ?? {};
+
+    this.getAllFilters().forEach(({ name, filter }) => {
+      const filterValue = columns[name]?.filterValue;
+      if (filterValue == null) {
+        this.clearFilter(filter);
+      } else {
+        this.setFilterValue(filter, filterValue);
+      }
+    });
+
+    this.datagrid.columns.forEach(col => {
+      const sorted = !!state.sortBy && this.getSortProperty(col.sortBy) === state.sortBy;
+      col.sortOrder = sorted
+        ? state.sortReverse
+          ? ClrDatagridSortOrder.DESC
+          : ClrDatagridSortOrder.ASC
+        : ClrDatagridSortOrder.UNSORTED;
+    });
+
+    if (state.pageSize && this.pagination?.page) {
+      this.pagination.page.size = state.pageSize;
+      this.pagination.page.current = 1;
+    }
+
+    this.hideableColumns.forEach((hideable, name) => (hideable.clrDgHidden = columns[name]?.hidden === true));
+
+    if (this.options.persistColumnWidths) {
+      this.gridColumns?.forEach((col, i) => {
+        const el = this.gridColumnRefs.get(i)?.nativeElement;
+        if (el && col.field) {
+          el.style.width = columns[col.field]?.width ?? '';
+        }
+      });
+      this.persistColumnWidths();
+    }
+
+    if (this.reorderDirective) {
+      const order = Object.fromEntries(
+        Object.entries(columns)
+          .filter(([, value]) => typeof value.order === 'number')
+          .map(([key, value]) => [key, value.order] as const)
+      );
+      this.reorderDirective.initializeColumnOrder(order);
+      this.persistColumnOrder(
+        [...(this.reorderDirective.columnDefinitions ?? [])].sort(
+          (a, b) => (order[a.name] ?? Infinity) - (order[b.name] ?? Infinity)
+        )
+      );
+    }
+  }
+
+  /**
+   * All filters of the datagrid (column filters and custom filters), by the field they belong to.
+   */
+  getAllFilters(): {
+    name: string;
+    filter: ClrDatagridFilterInterface<unknown, unknown>;
+    container?: ClrDatagridFilter;
+  }[] {
+    const result: {
+      name: string;
+      filter: ClrDatagridFilterInterface<unknown, unknown>;
+      container?: ClrDatagridFilter;
+    }[] = [];
+    this.datagrid.columns.forEach(col => {
+      if (!col.filter) {
+        return;
+      }
+      const name = col.field || this.getFilterPropertyName(col.filter);
+      if (name) {
+        result.push({ name, filter: col.filter });
+      }
+    });
+    this.customFilters?.forEach(custom => {
+      const name = custom.filter ? this.getFilterPropertyName(custom.filter) : undefined;
+      if (name && !result.some(entry => entry.name === name)) {
+        result.push({ name, filter: custom.filter, container: custom });
+      }
+    });
+    return result;
+  }
+
+  private clearFilter(filter: ClrDatagridFilterInterface<unknown, unknown>): void {
+    const clearable = filter as unknown as { clearFilter?: () => void; clearFilters?: () => void };
+    if (filter.isActive()) {
+      (clearable.clearFilter ?? clearable.clearFilters)?.call(filter);
+    }
+  }
+
+  private setFilterValue(filter: ClrDatagridFilterInterface<unknown, unknown>, filterValue: Record<string, unknown>) {
+    Object.keys(filterValue)
+      .filter(valueKey => valueKey !== 'property')
+      .forEach(valueKey => ((filter as any)[valueKey] = this.parseFilterValue(filterValue[valueKey])));
   }
 
   private initFilter(savedState: ClrDatagridStatePersistenceModel): void {

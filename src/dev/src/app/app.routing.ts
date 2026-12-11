@@ -254,6 +254,14 @@ export const APP_ROUTES: Routes = [
     data: { navGroup: 'Datagrid & Lists' },
   },
   {
+    path: 'datagrid-filter-manager',
+    loadChildren: () =>
+      import('./datagrid-filter-manager/datagrid-filter-manager.demo.module').then(
+        m => m.DatagridFilterManagerDemoModule
+      ),
+    data: { navGroup: 'Datagrid & Lists' },
+  },
+  {
     path: 'datagrid-detail-datagrid',
     loadChildren: () =>
       import('./datagrid-detail-datagrid/datagrid-detail-datagrid.demo.module').then(

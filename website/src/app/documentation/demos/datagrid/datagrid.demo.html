@@ -65,6 +65,11 @@
           >
         </li>
         <li>
+          <a routerLink="." fragment="filter-manager" [class.active]="(activeFragment | async) === 'filter-manager'"
+            >Filter manager and custom views</a
+          >
+        </li>
+        <li>
           <a routerLink="." fragment="highlighting" [class.active]="(activeFragment | async) === 'highlighting'"
             >Highlighting</a
           >
@@ -627,6 +632,165 @@
     </clr-datagrid>
 
     <clr-code-snippet [clrCode]="persistedStateExample"></clr-code-snippet>
+
+    <!-- Filter manager and custom views -->
+    <h3 id="filter-manager">Filter manager and custom views</h3>
+    <p>
+      Inside a datagrid with <code class="clr-code">[clrStatePersistenceKey]</code> (see the datagrid above), place
+      <code class="clr-code">&lt;clr-datagrid-filter-manager&gt;</code> and
+      <code class="clr-code">&lt;clr-datagrid-custom-views&gt;</code> in the action bar.
+    </p>
+
+    <clr-datagrid
+      [clrStatePersistenceKey]="{key: 'datagrid.demo.filterManager', serverDriven: true}"
+      [clrPaginationDescription]="'{{first}} - {{last}} of {{total}} entries'"
+    >
+      <clr-dg-action-bar>
+        <clr-datagrid-filter-manager [clrStickyFilters]="['enumCol']"></clr-datagrid-filter-manager>
+        <clr-datagrid-custom-views [clrPredefinedViews]="customViews"></clr-datagrid-custom-views>
+      </clr-dg-action-bar>
+      <clr-dg-column [clrDgField]="'hideableCol'">
+        <ng-template clrDgHideableColumn>Hideable String</ng-template>
+        <clr-dg-filter>
+          <clr-string-filter clrProperty="hideableCol"></clr-string-filter>
+        </clr-dg-filter>
+      </clr-dg-column>
+      <clr-dg-column [clrDgField]="'numericCol'" clrDgColType="number">
+        Numeric
+        <clr-dg-filter>
+          <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+        </clr-dg-filter>
+      </clr-dg-column>
+      <clr-dg-column [clrDgField]="'dateCol'"
+        >Date
+        <clr-dg-filter>
+          <clr-date-filter clrProperty="dateCol"></clr-date-filter>
+        </clr-dg-filter>
+      </clr-dg-column>
+      <clr-dg-column [clrDgField]="'enumCol'">
+        Enum
+        <clr-dg-filter>
+          <clr-enum-filter clrProperty="enumCol"></clr-enum-filter>
+        </clr-dg-filter>
+      </clr-dg-column>
+
+      <clr-dg-row *clrDgItems="let item of data$ | async" [clrDgItem]="item">
+        <clr-dg-cell>{{ item.hideableCol }}</clr-dg-cell>
+        <clr-dg-cell>{{ item.numericCol }}</clr-dg-cell>
+        <clr-dg-cell>{{ item.dateCol | date }}</clr-dg-cell>
+        <clr-dg-cell>{{ item.enumCol }}</clr-dg-cell>
+      </clr-dg-row>
+
+      <clr-dg-footer>
+        <clr-dg-pagination [clrDgPageSize]="5">
+          <clr-dg-page-size [clrPageSizeOptions]="[5,10,15,50,100]">Entries per page</clr-dg-page-size>
+        </clr-dg-pagination>
+      </clr-dg-footer>
+    </clr-datagrid>
+    <ul>
+      <li>
+        The filter manager lists the filters of the datagrid with a count bubble of the active ones. Each filter is
+        edited with its own UI: the addon filters (string, numeric, date, enum) and every custom filter that exposes a
+        <code class="clr-code">filterTemplate: TemplateRef</code> (interface
+        <code class="clr-code">ClrFilterWithTemplate</code>) are rendered inline. Filters without a template open their
+        column popover when the name is clicked. Only filters that currently have a value and the predefined ones are
+        listed. The app predefines filters (always listed, even without a value) via
+        <code class="clr-code">[clrStickyFilters]="['name', 'status']"</code> with the field names.
+      </li>
+      <li>
+        Custom views switch between <code class="clr-code">[clrPredefinedViews]</code> and views saved by the user. A
+        view contains filters, sorting, page size, column order, hidden columns and (if persisted) column widths.
+        Saving, renaming and removing a view happen in a modal dialog; the texts can be changed via the
+        <code class="clr-code">clrCustomViews*</code> inputs.
+      </li>
+      <li>
+        Views are stored in localStorage by default. Provide an implementation of
+        <code class="clr-code">ClrCustomViewsStorage</code> via <code class="clr-code">[clrCustomViewsStorage]</code> to
+        store them elsewhere (e.g. a database).
+      </li>
+      <li>
+        <code class="clr-code">StatePersistenceKeyDirective</code> offers
+        <code class="clr-code">getSnapshot()</code> and <code class="clr-code">applySnapshot()</code> to build custom
+        integrations.
+      </li>
+    </ul>
+    <p>
+      A predefined view is a <code class="clr-code">ClrCustomView</code> (<code class="clr-code"
+        >{{ '{' }} id, name, state {{ '}' }}</code
+      >). Its <code class="clr-code">state</code> has the shape of the persisted datagrid state:
+      <code class="clr-code">pageSize</code>, <code class="clr-code">currentPage</code>,
+      <code class="clr-code">sortBy</code>, <code class="clr-code">sortReverse</code> and
+      <code class="clr-code">columns</code> (per field name: <code class="clr-code">filterValue</code>,
+      <code class="clr-code">hidden</code>, <code class="clr-code">order</code>, <code class="clr-code">width</code>).
+      Only the parts that are defined are applied.
+    </p>
+    <h5>Inputs of &lt;clr-datagrid-filter-manager&gt;</h5>
+    <table class="table table-compact">
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Default / description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="clr-code">clrStickyFilters</code></td>
+          <td>Field names that are always listed, even without a value</td>
+        </tr>
+        <tr>
+          <td><code class="clr-code">clrFilterLabels</code></td>
+          <td>Map of field name to the displayed filter name</td>
+        </tr>
+        <tr>
+          <td><code class="clr-code">clrFilterManagerLabels</code></td>
+          <td>
+            <code class="clr-code">Partial&lt;ClrFilterManagerLabels&gt;</code> with the texts
+            <code class="clr-code">buttonLabel</code> ('Filters'), <code class="clr-code">emptyText</code> ('No filters
+            active'), <code class="clr-code">clearAllLabel</code> ('Clear all filters'),
+            <code class="clr-code">clearLabel</code> ('Clear filter') and
+            <code class="clr-code">editLabel</code> ('Edit'). Missing entries use the English defaults.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <h5>Inputs of &lt;clr-datagrid-custom-views&gt;</h5>
+    <table class="table table-compact">
+      <thead>
+        <tr>
+          <th>Input</th>
+          <th>Default / description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="clr-code">clrPredefinedViews</code></td>
+          <td>List of <code class="clr-code">ClrCustomView</code> offered to every user (cannot be edited)</td>
+        </tr>
+        <tr>
+          <td><code class="clr-code">clrCustomViewsStorage</code></td>
+          <td>
+            <code class="clr-code">ClrCustomViewsStorage</code> with <code class="clr-code">list()</code>,
+            <code class="clr-code">save(view)</code>, <code class="clr-code">delete(id)</code> (default: localStorage)
+          </td>
+        </tr>
+        <tr>
+          <td><code class="clr-code">clrCustomViewsLabels</code></td>
+          <td>
+            <code class="clr-code">Partial&lt;ClrCustomViewsLabels&gt;</code> with the texts of the button, the menu and
+            the save, rename and remove dialogs (<code class="clr-code">buttonLabel</code>,
+            <code class="clr-code">currentViewLabel</code>, <code class="clr-code">editLabel</code>,
+            <code class="clr-code">renameLabel</code>, <code class="clr-code">duplicateLabel</code>,
+            <code class="clr-code">removeLabel</code>, <code class="clr-code">saveLabel</code>,
+            <code class="clr-code">saveTitle</code>, <code class="clr-code">saveText</code>,
+            <code class="clr-code">renameTitle</code>, <code class="clr-code">renameText</code>,
+            <code class="clr-code">removeTitle</code>, <code class="clr-code">removeText</code>,
+            <code class="clr-code">designationLabel</code>, <code class="clr-code">cancelLabel</code>,
+            <code class="clr-code">confirmLabel</code>). Missing entries use the English defaults.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <clr-code-snippet [clrCode]="customViewsExample"></clr-code-snippet>
 
     <!-- Highlighting -->
     <h3 id="highlighting">Highlighting</h3>

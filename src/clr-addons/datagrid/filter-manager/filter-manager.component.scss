@@ -1,0 +1,90 @@
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.filter-manager-button {
+  position: relative;
+  overflow: visible;
+}
+
+.filter-manager-count {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  margin: 0;
+}
+
+.filter-manager-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.25rem;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.filter-manager-popover {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  min-width: 18rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--cds-alias-object-container-background, #fff);
+  border: 1px solid var(--cds-alias-object-border-color, #ccc);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.filter-manager-popover.align-left {
+  right: auto;
+  left: 0;
+}
+
+.filter-manager-entry {
+  padding: 0.25rem 0;
+}
+
+.filter-manager-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-manager-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filter-manager-label {
+  font-weight: 600;
+}
+
+.filter-manager-clear {
+  margin-left: auto;
+}
+
+// the manager provides one clear button per filter, hide the ones of the filter templates
+.filter-manager-content ::ng-deep {
+  clr-filter-clear-button,
+  .btn-trash,
+  .clr-form-control > .clr-control-label {
+    display: none;
+  }
+
+  .clr-form-control {
+    margin-top: 0;
+  }
+
+  // the scrollable enum list would clip the focus ring of the checkboxes
+  clr-checkbox-container.filter-selection {
+    margin: -0.25rem;
+    padding: 0.25rem;
+  }
+}
+
+.filter-manager-empty {
+  color: var(--cds-alias-typography-color-200, #666);
+}

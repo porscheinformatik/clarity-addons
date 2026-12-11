@@ -1,0 +1,74 @@
+<button
+  type="button"
+  class="btn btn-sm btn-outline filter-manager-button"
+  [attr.aria-expanded]="open"
+  [attr.aria-label]="text.buttonLabel"
+  [title]="text.buttonLabel"
+  data-testid="filter-manager-button"
+  (click)="toggle()"
+>
+  <cds-icon shape="filter-grid"></cds-icon>
+  <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+  @if (activeCount > 0) {
+    <span class="badge badge-info filter-manager-count" data-testid="filter-manager-count">{{ activeCount }}</span>
+  }
+</button>
+@if (open) {
+  <div
+    class="filter-manager-popover"
+    [class.align-left]="alignLeft"
+    role="dialog"
+    [attr.aria-label]="text.buttonLabel"
+    data-testid="filter-manager-popover"
+  >
+    <div class="filter-manager-title">
+      <span>{{ text.buttonLabel }}</span>
+      <button
+        type="button"
+        class="btn btn-sm btn-icon btn-link btn-trash filter-manager-clear"
+        [disabled]="activeCount === 0"
+        [attr.aria-label]="text.clearAllLabel"
+        [title]="text.clearAllLabel"
+        data-testid="filter-manager-clear-all"
+        (click)="clearAll()"
+      >
+        <cds-icon shape="trash"></cds-icon>
+      </button>
+    </div>
+    @for (entry of entries; track entry.field) {
+      <div class="filter-manager-entry" [attr.data-testid]="'filter-manager-entry-' + entry.field">
+        <div class="filter-manager-header">
+          <span class="filter-manager-label">{{ entry.label }}</span>
+          <button
+            type="button"
+            class="btn btn-sm btn-icon btn-link btn-trash filter-manager-clear"
+            [disabled]="!entry.active"
+            [attr.aria-label]="text.clearLabel"
+            [attr.data-testid]="'filter-manager-clear-' + entry.field"
+            (click)="entry.clear()"
+          >
+            <cds-icon shape="trash"></cds-icon>
+          </button>
+        </div>
+        @if (entry.template) {
+          <div class="filter-manager-content">
+            <ng-container [ngTemplateOutlet]="entry.template"></ng-container>
+          </div>
+        } @else if (entry.edit) {
+          <button
+            type="button"
+            class="btn btn-link btn-sm"
+            [attr.data-testid]="'filter-manager-edit-' + entry.field"
+            (click)="entry.edit()"
+          >
+            {{ entry.value || text.editLabel }}
+          </button>
+        } @else if (entry.value) {
+          <span class="filter-manager-value">{{ entry.value }}</span>
+        }
+      </div>
+    } @empty {
+      <div class="filter-manager-empty">{{ text.emptyText }}</div>
+    }
+  </div>
+}

@@ -41,6 +41,9 @@ import {
   ColumnHiddenStatePersistenceDirective,
   ExportDatagridButtonComponent,
   ClrDatagridPlaceholderText,
+  ClrDatagridFilterManagerComponent,
+  ClrDatagridCustomViewsComponent,
+  ClrCustomView,
 } from '@porscheinformatik/clr-addons';
 import { DocWrapper } from '../_doc-wrapper/doc-wrapper';
 import { CodeSnippet } from '../../../utils/code-snippet';
@@ -124,6 +127,19 @@ const PERSISTED_STATE = `
     </clr-dg-pagination>
   </clr-dg-footer>
 </clr-datagrid>`;
+
+const CUSTOM_VIEWS_EXAMPLE = `
+<clr-datagrid [clrStatePersistenceKey]="{key: 'my.datagrid', serverDriven: true}">
+  <clr-dg-action-bar>
+    <clr-datagrid-filter-manager [clrStickyFilters]="['status']"></clr-datagrid-filter-manager>
+    <clr-datagrid-custom-views [clrPredefinedViews]="customViews"></clr-datagrid-custom-views>
+  </clr-dg-action-bar>
+  ...
+</clr-datagrid>
+
+customViews: ClrCustomView[] = [
+  { id: 'standard', name: 'Standard view', state: { pageSize: 20, currentPage: 1, columns: {} } },
+];`;
 
 const EXPORT_BUTTON_EXAMPLE = `
 <clr-datagrid #datagrid class="datagrid-full-width datagrid-full-height" [(clrDgSelected)]="selected">
@@ -555,6 +571,8 @@ class IsSubscribedComponent {
     StatePersistenceKeyDirective,
     ColumnHiddenStatePersistenceDirective,
     ClrDatagridPlaceholderText,
+    ClrDatagridFilterManagerComponent,
+    ClrDatagridCustomViewsComponent,
     NgClass,
     ClrIcon,
     ExportDatagridButtonComponent,
@@ -573,6 +591,10 @@ export class DatagridDemo extends ClarityDocComponent {
   columnReorderExampleHtml = COLUMN_REORDER_EXAMPLE_HTML;
   columnReorderExampleTs = COLUMN_REORDER_EXAMPLE_TS;
   persistedStateExample = PERSISTED_STATE;
+  customViewsExample = CUSTOM_VIEWS_EXAMPLE;
+  customViews: ClrCustomView[] = [
+    { id: 'standard', name: 'Standard view', state: { pageSize: 5, currentPage: 1, columns: {} } },
+  ];
   enumFilterExample = ENUM_FILTER;
   enumFilterCustomExample = ENUM_FILTER_CUSTOM;
   enumFilterCustomExampleTs = ENUM_FILTER_CUSTOM_TS;

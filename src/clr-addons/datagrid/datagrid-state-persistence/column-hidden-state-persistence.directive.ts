@@ -20,6 +20,11 @@ export class ColumnHiddenStatePersistenceDirective implements OnInit, OnDestroy 
   ngOnInit() {
     const persistenceEnabled = this.statePersistenceKey?.options?.persistHiddenColumns ?? true;
     if (this.statePersistenceKey?.options.key && this.columnDirective?.getFieldName() && persistenceEnabled) {
+      this.statePersistenceKey.registerHideableColumn(
+        this.columnDirective.getFieldName(),
+        this.hideableColumnDirective
+      );
+
       /* set hidden states from local storage (if existing) */
       this.initHiddenState();
 
@@ -70,6 +75,10 @@ export class ColumnHiddenStatePersistenceDirective implements OnInit, OnDestroy 
   }
 
   ngOnDestroy() {
+    this.statePersistenceKey?.unregisterHideableColumn(
+      this.columnDirective?.getFieldName(),
+      this.hideableColumnDirective
+    );
     this.destroy$.next();
     this.destroy$.complete();
   }
