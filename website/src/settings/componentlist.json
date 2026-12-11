@@ -71,6 +71,11 @@
       "type": "component"
     },
     {
+      "url": "date-time-range-picker",
+      "text": "DateTimeRangePicker",
+      "type": "component"
+    },
+    {
       "url": "keyboard-operation",
       "text": "Keyboard Operation",
       "type": "layout"

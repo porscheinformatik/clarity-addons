@@ -1,0 +1,18 @@
+<h2>DateTimeRangePicker</h2>
+
+<h3>Default (locale notation, no seconds)</h3>
+<clr-date-time-range-picker [(ngModel)]="range" label="Filter arrival time" />
+<p>{{ range?.start | date: 'medium' }} - {{ range?.end | date: 'medium' }}</p>
+
+<h3>With seconds, 24h</h3>
+<clr-date-time-range-picker [(ngModel)]="rangeSeconds" [showSeconds]="true" [hour12]="false" />
+<p>{{ rangeSeconds?.start | date: 'medium' }} - {{ rangeSeconds?.end | date: 'medium' }}</p>
+
+<h3>With AM/PM</h3>
+<clr-date-time-range-picker [(ngModel)]="range" [hour12]="true" [showSeconds]="true" />
+
+<h3>Reactive forms, min/max (2026)</h3>
+<clr-date-time-range-picker [formControl]="control" [min]="min" [max]="max" />
+<p>{{ control.value?.start | date: 'medium' }} - {{ control.value?.end | date: 'medium' }}</p>
+<button type="button" class="btn btn-sm" (click)="control.disable()">Disable</button>
+<button type="button" class="btn btn-sm" (click)="control.enable()">Enable</button>

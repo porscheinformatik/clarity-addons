@@ -1,0 +1,184 @@
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.dtrp-input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--cds-alias-object-border-color);
+  min-width: 18rem;
+
+  &.invalid {
+    border-bottom-color: var(--cds-alias-status-danger);
+  }
+}
+
+.dtrp-text {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0.1rem 0.25rem;
+  font: inherit;
+  outline: none;
+}
+
+.dtrp-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dtrp-popover {
+  position: absolute;
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  margin-top: 0.2rem;
+  padding: 0.6rem;
+  background: var(--cds-alias-object-container-background);
+  border: 1px solid var(--cds-alias-object-border-color);
+  border-radius: 0.125rem;
+  box-shadow: 0 0.125rem 0.5rem var(--cds-alias-object-shadow-300);
+
+  // one blue for calendar and clock
+  --clr-calendar-active-cell-background-color: var(--cds-alias-status-info);
+  --clr-calendar-active-focus-cell-background-color: var(--cds-alias-status-info);
+  --clr-calendar-btn-picker-trigger-color: var(--cds-alias-status-info);
+  --clr-calendar-btn-color: var(--cds-alias-status-info);
+}
+
+.dtrp-body {
+  display: flex;
+  gap: 1rem;
+}
+
+.dtrp-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 15rem;
+}
+
+.dtrp-picker {
+  flex: 1;
+}
+
+.dtrp-times {
+  display: flex;
+  gap: 1rem;
+  border-left: 1px solid var(--cds-alias-object-border-color);
+  padding-left: 1rem;
+}
+
+.dtrp-time-title {
+  margin: 0;
+  color: var(--cds-alias-typography-color-400);
+}
+
+.dtrp-time-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+
+  .dtrp-period {
+    margin: 0 0.25rem 0 0.75rem;
+    min-width: 0;
+    height: 1.2rem;
+    line-height: 1.2rem;
+    padding: 0 0.4rem;
+    font-size: 0.55rem;
+  }
+}
+
+.dtrp-unit {
+  width: 1.6rem;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid var(--cds-alias-object-interaction-border-color);
+  margin-bottom: 1px;
+  background: transparent;
+  color: var(--cds-alias-typography-color-400);
+  font: inherit;
+  outline: none;
+
+  &.active,
+  &:focus {
+    border-bottom: 2px solid var(--cds-alias-status-info);
+    margin-bottom: 0;
+  }
+}
+
+clr-date-time-clock {
+  display: block;
+  width: 9rem;
+  margin-top: 0.4rem;
+
+  ::ng-deep {
+    .clock-face {
+      width: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .clock-bg {
+      fill: var(--cds-alias-object-container-background-tint);
+    }
+
+    .clock-inner {
+      fill: var(--cds-alias-object-container-background);
+    }
+
+    .clock-hand {
+      stroke: var(--cds-alias-status-info);
+      stroke-width: 3;
+    }
+
+    .clock-center {
+      fill: var(--cds-alias-status-info);
+    }
+
+    .clock-knob {
+      fill: var(--cds-alias-status-info);
+    }
+
+    .clock-label {
+      font-size: 11px;
+      pointer-events: none;
+      user-select: none;
+
+      &.selected {
+        fill: var(--cds-alias-typography-color-100);
+      }
+    }
+  }
+}
+
+.dtrp-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--cds-alias-object-border-color);
+  padding-top: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.dtrp-summary {
+  flex: 1;
+}
+
+.dtrp-error {
+  order: -1;
+  flex-basis: 100%;
+  color: var(--cds-alias-status-danger);
+}
+
+.dtrp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -282,6 +282,12 @@ export const APP_ROUTES: Routes = [
     data: { navGroup: 'Forms & Inputs' },
   },
   {
+    path: 'date-time-range-picker',
+    loadComponent: () =>
+      import('./date-time-range-picker/date-time-range-picker.demo').then(m => m.DateTimeRangePickerDemo),
+    data: { navGroup: 'Forms & Inputs' },
+  },
+  {
     path: 'exportable-datagrid',
     loadChildren: () =>
       import('./exportable-datagrid/exportable-datagrid.module').then(m => m.ExportableDatagridModule),

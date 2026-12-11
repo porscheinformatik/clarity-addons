@@ -1,0 +1,358 @@
+<clr-doc-wrapper [title]="title">
+  <article>
+    <h5 class="component-summary">
+      The DateTimeRangePicker is a popover control for picking a date range together with a start and an end time. All
+      changes are staged inside the popover and only committed when the user clicks "Apply".
+    </h5>
+
+    <div id="design-guidelines">
+      <h2>Usage</h2>
+      <p>
+        Use the DateTimeRangePicker whenever users have to filter or enter a period that needs a time of day, for
+        example to narrow a list down to the entries of a support ticket. If only whole days matter, use the
+        DateRangePicker instead.
+      </p>
+      <p>
+        The calendar looks and behaves like the Clarity date range picker: the first click selects the start day, the
+        second click the end day (a second click before the start day swaps both). Next to the calendar there is one
+        time panel for the start ("From time") and one for the end ("To time"). A summary of the staged range is shown
+        in the footer together with the <em>Cancel</em> and <em>Apply</em> buttons.
+      </p>
+
+      <h3>Calendar</h3>
+      <ul>
+        <li>
+          The month and the year in the header open a month and a year selection. The arrows step through months, years
+          or pages of years, depending on the open view.
+        </li>
+        <li>The calendar-check button jumps back to the current month.</li>
+        <li>Days outside of <code class="clr-code">[min]</code> / <code class="clr-code">[max]</code> are disabled.</li>
+        <li>With the keyboard, the arrow keys move the focused day by one day (left/right) or one week (up/down).</li>
+      </ul>
+
+      <h3>Time selection</h3>
+      <ul>
+        <li>
+          Each panel has hour, minute and (optionally) second fields. Values can be typed; out-of-range values are
+          clamped.
+        </li>
+        <li>
+          The analog clock shows exactly one unit at a time: the one of the last focused field. Click or drag on the
+          clock to set the value. After a click, the picker moves on to the next field (hours, then minutes, then
+          seconds).
+        </li>
+        <li>
+          In 12h notation an AM/PM button is shown. In 24h notation the clock shows an outer ring (12, 1-11) and an
+          inner ring (00, 13-23).
+        </li>
+        <li>
+          The trash button resets the time: "From time" to <code class="clr-code">00:00:00</code> and "To time" to
+          <code class="clr-code">23:59:59</code>, i.e. the whole day is covered.
+        </li>
+        <li>When picking days the entered times are kept. A first selection starts with the whole day.</li>
+      </ul>
+
+      <h3>Staging: Apply and Cancel</h3>
+      <p>
+        Nothing is written to the form control while the popover is open. <em>Apply</em> commits the staged range; it is
+        disabled while the range is incomplete, ends before it starts or violates min/max. <em>Cancel</em>, the Escape
+        key or a click outside of the popover discard the staged values.
+      </p>
+
+      <h3>Typing in the input</h3>
+      <p>
+        The range can also be typed into the input field in the displayed format (derived from the locale), e.g.
+        <code class="clr-code">12/10/2026, 01:20 PM - 12/24/2026, 05:25 PM</code> in
+        <code class="clr-code">en-US</code>. The text is parsed when the field loses focus or on Enter. An unparsable or
+        invalid text is rejected and the previous value is restored. Clearing the field resets the value to
+        <code class="clr-code">null</code>.
+      </p>
+
+      <h3>Keyboard operation</h3>
+      <p>
+        The tab order is: input, calendar button, calendar (header buttons, then the focused day), "From time" hour,
+        minute, second, AM/PM and remove, "To time" hour, minute, second, AM/PM and remove, Cancel and Apply.
+      </p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="left">Area</th>
+            <th class="left">Keys</th>
+            <th class="left">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left">Text field</td>
+            <td class="left"><kbd>Alt</kbd> + <kbd>↓</kbd></td>
+            <td class="left">Opens the popover and focuses the selected day.</td>
+          </tr>
+          <tr>
+            <td class="left">Text field</td>
+            <td class="left"><kbd>Enter</kbd></td>
+            <td class="left">Parses the typed text and commits it as the value.</td>
+          </tr>
+          <tr>
+            <td class="left">Anywhere</td>
+            <td class="left"><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td>
+            <td class="left">Moves through the controls in the order described above.</td>
+          </tr>
+          <tr>
+            <td class="left">Anywhere in the popover</td>
+            <td class="left"><kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + <kbd>Enter</kbd></td>
+            <td class="left">Applies the staged range (same as the Apply button).</td>
+          </tr>
+          <tr>
+            <td class="left">Anywhere in the popover</td>
+            <td class="left"><kbd>Esc</kbd></td>
+            <td class="left">Closes the popover without applying and returns focus to the calendar button.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>←</kbd> / <kbd>→</kbd></td>
+            <td class="left">Previous / next day. The month changes automatically at its borders.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>↑</kbd> / <kbd>↓</kbd></td>
+            <td class="left">Previous / next week.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>Home</kbd> / <kbd>End</kbd></td>
+            <td class="left">First (Monday) / last (Sunday) day of the week.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td>
+            <td class="left">Previous / next month. The day is kept or clamped to the last day of the month.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>Shift</kbd> + <kbd>PageUp</kbd> / <kbd>PageDown</kbd></td>
+            <td class="left">Previous / next year.</td>
+          </tr>
+          <tr>
+            <td class="left">Calendar</td>
+            <td class="left"><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+            <td class="left">Selects the focused day as start, then as end of the range.</td>
+          </tr>
+          <tr>
+            <td class="left">Month / year grid</td>
+            <td class="left"><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td>
+            <td class="left">Moves between the items (3 per row).</td>
+          </tr>
+          <tr>
+            <td class="left">Month / year grid</td>
+            <td class="left"><kbd>Home</kbd> / <kbd>End</kbd></td>
+            <td class="left">First / last item.</td>
+          </tr>
+          <tr>
+            <td class="left">Month / year grid</td>
+            <td class="left"><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+            <td class="left">Selects the item. A year leads on to the month grid.</td>
+          </tr>
+          <tr>
+            <td class="left">Time fields</td>
+            <td class="left"><kbd>↑</kbd> / <kbd>↓</kbd></td>
+            <td class="left">
+              Increases / decreases the value by one and wraps around (59 → 00, 12 → 1 in 12-hour mode).
+            </td>
+          </tr>
+          <tr>
+            <td class="left">Time fields</td>
+            <td class="left">0–9, <kbd>Enter</kbd> or <kbd>Tab</kbd></td>
+            <td class="left">
+              Type a value; it is committed when the field loses focus or on Enter and clamped to the valid range.
+              Focusing a field selects its content, so typing replaces it. The focus never moves on its own.
+            </td>
+          </tr>
+          <tr>
+            <td class="left">AM/PM, remove, Cancel, Apply</td>
+            <td class="left"><kbd>Enter</kbd> / <kbd>Space</kbd></td>
+            <td class="left">Activates the button.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The analog clocks are intentionally not part of the keyboard navigation. Use the time fields, which offer the
+        same functionality.
+      </p>
+
+      <h2>API</h2>
+
+      <h3>Value</h3>
+      <p>
+        The component is a <code class="clr-code">ControlValueAccessor</code> and works with
+        <code class="clr-code">ngModel</code>, <code class="clr-code">formControl</code> and
+        <code class="clr-code">formControlName</code>. The value is <code class="clr-code">DateTimeRange | null</code>:
+      </p>
+      <clr-code-snippet [clrCode]="valueDemo"></clr-code-snippet>
+      <p>
+        The values are plain JavaScript <code class="clr-code">Date</code> objects in the browser's local time zone. A
+        cleared control is represented as <code class="clr-code">null</code>.
+      </p>
+
+      <h3>Inputs</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="left">Input</th>
+            <th class="left clr-hidden-xs-down">Values</th>
+            <th class="clr-hidden-xs-down">Default</th>
+            <th class="left">Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left"><strong>[label]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">string</code></td>
+            <td class="clr-hidden-xs-down"><code class="clr-code">''</code></td>
+            <td class="left">Label displayed in front of the input.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[showSeconds]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">boolean</code></td>
+            <td class="clr-hidden-xs-down"><code class="clr-code">false</code></td>
+            <td class="left">Show and edit seconds in the input and in the time panels.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[hour12]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">boolean</code></td>
+            <td class="clr-hidden-xs-down"><em>from locale</em></td>
+            <td class="left">
+              <code class="clr-code">true</code> forces 12h notation with AM/PM, <code class="clr-code">false</code>
+              forces 24h notation. If not set, the notation of the application locale is used (AM/PM for
+              <code class="clr-code">en-US</code>, 24h for <code class="clr-code">de-AT</code>).
+            </td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[min]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">Date | null</code></td>
+            <td class="clr-hidden-xs-down"><code class="clr-code">null</code></td>
+            <td class="left">Earliest allowed start. Earlier days are disabled and cannot be applied.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[max]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">Date | null</code></td>
+            <td class="clr-hidden-xs-down"><code class="clr-code">null</code></td>
+            <td class="left">Latest allowed end. Later days are disabled and cannot be applied.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[placeholder]</strong></td>
+            <td class="left clr-hidden-xs-down"><code class="clr-code">string</code></td>
+            <td class="clr-hidden-xs-down"><code class="clr-code">''</code></td>
+            <td class="left">Placeholder of the text input.</td>
+          </tr>
+          <tr>
+            <td class="left"><strong>[labels]</strong></td>
+            <td class="left clr-hidden-xs-down">
+              <code class="clr-code">Partial&lt;DateTimeRangePickerLabels&gt;</code>
+            </td>
+            <td class="clr-hidden-xs-down"><em>English</em></td>
+            <td class="left">
+              Overrides the built-in texts: Apply, Cancel, Previous and Next (default to Clarity's
+              <code class="clr-code">ClrCommonStringsService</code>, so they follow a global
+              <code class="clr-code">localize()</code>), Today, From time, To time, Remove time and the message for a
+              range that is not allowed. AM/PM and the names of the time units come from the locale.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Differences to the DateRangePicker</h3>
+      <p>
+        The DateTimeRangePicker is a standalone component with a <code class="clr-code">Date</code> based value, while
+        the DateRangePicker is a directive/container combination with <code class="clr-code">DayModel</code> and
+        <code class="clr-code">TimeModel</code> values, presets and Clarity form validation integration. Both exist side
+        by side; the DateRangePicker is not changed.
+      </p>
+    </div>
+
+    <h2>Examples</h2>
+
+    <h3>Basic</h3>
+    <p>Bind the value with <code class="clr-code">ngModel</code>. Hours and minutes are shown, seconds are hidden.</p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="range" label="Filter arrival time" />
+      <p>
+        Value: <code class="clr-code">{{ range?.start | date: 'medium' }} - {{ range?.end | date: 'medium' }}</code>
+      </p>
+    </div>
+    <clr-code-snippet [clrCode]="basicDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="basicTsDemo"></clr-code-snippet>
+
+    <h3>With seconds, 24h notation</h3>
+    <p>Set <code class="clr-code">[showSeconds]</code> to also edit seconds and force 24h notation.</p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="rangeSeconds" [showSeconds]="true" [hour12]="false" />
+      <p>
+        Value:
+        <code class="clr-code"
+          >{{ rangeSeconds?.start | date: 'medium' }} - {{ rangeSeconds?.end | date: 'medium' }}</code
+        >
+      </p>
+    </div>
+    <clr-code-snippet [clrCode]="secondsDemo"></clr-code-snippet>
+
+    <h3>AM/PM notation</h3>
+    <p>
+      With <code class="clr-code">[hour12]="true"</code> an AM/PM button is shown in each time panel and the clock shows
+      hours from 1 to 12.
+    </p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="rangeAmPm" [hour12]="true" />
+    </div>
+    <clr-code-snippet [clrCode]="amPmDemo"></clr-code-snippet>
+
+    <h3>Min / Max</h3>
+    <p>
+      Restrict the selectable period with <code class="clr-code">Date</code> objects. In this example only dates in 2026
+      can be selected.
+    </p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="rangeMinMax" [min]="min" [max]="max" />
+    </div>
+    <clr-code-snippet [clrCode]="minMaxDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="minMaxTsDemo"></clr-code-snippet>
+
+    <h3>Reactive forms</h3>
+    <p>
+      The component can be used with reactive forms and validators like
+      <code class="clr-code">Validators.required</code>.
+    </p>
+    <div class="demo-block">
+      <form [formGroup]="form">
+        <clr-date-time-range-picker formControlName="period" label="Period" />
+      </form>
+      <p>
+        Valid: <code class="clr-code">{{ form.valid }}</code>, touched: <code class="clr-code">{{ form.touched }}</code>
+      </p>
+    </div>
+    <clr-code-snippet [clrCode]="reactiveDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="reactiveTsDemo"></clr-code-snippet>
+
+    <h3>Disabled</h3>
+    <p>Disable the form control to prevent opening the popover and editing the text.</p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [formControl]="disabledControl" />
+      <button type="button" class="btn btn-sm" (click)="disabledControl.enable()">Enable</button>
+      <button type="button" class="btn btn-sm" (click)="disabledControl.disable()">Disable</button>
+    </div>
+    <clr-code-snippet [clrCode]="disabledDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="disabledTsDemo"></clr-code-snippet>
+
+    <h3>Setting the value programmatically</h3>
+    <p>
+      Assigning a new <code class="clr-code">DateTimeRange</code> (or <code class="clr-code">null</code>) updates the
+      input. If the popover is opened afterwards it starts with the new value.
+    </p>
+    <div class="demo-block">
+      <button type="button" class="btn btn-sm" (click)="setLastSevenDays()">Last 7 days</button>
+      <button type="button" class="btn btn-sm" (click)="clear()">Clear</button>
+      <clr-date-time-range-picker [(ngModel)]="rangeProgrammatic" />
+    </div>
+    <clr-code-snippet [clrCode]="programmaticDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="programmaticTsDemo"></clr-code-snippet>
+  </article>
+</clr-doc-wrapper>

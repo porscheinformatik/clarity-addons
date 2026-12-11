@@ -1,0 +1,233 @@
+<div class="dtrp-input-group" [class.invalid]="invalidText">
+  @if (label) {
+    <label class="dtrp-label">{{ label }}</label>
+  }
+  <input
+    #textInput
+    type="text"
+    class="dtrp-text"
+    data-testid="dtrp-text"
+    [value]="text"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    (change)="onTextCommit(textInput.value)"
+    (keydown.enter)="onTextEnter($event, textInput.value)"
+    [attr.aria-invalid]="invalidText ? 'true' : null"
+    (keydown)="onTextKeydown($event)"
+    (blur)="onTextBlur()"
+  />
+  <button
+    #toggle
+    type="button"
+    class="dtrp-toggle"
+    data-testid="dtrp-toggle"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="open"
+    [disabled]="disabled"
+    (click)="togglePopover()"
+  >
+    <cds-icon shape="calendar" status="info"></cds-icon>
+  </button>
+</div>
+
+@if (open) {
+  <div class="dtrp-popover" role="dialog" [attr.aria-label]="dialogLabel" data-testid="dtrp-popover">
+    <div class="dtrp-body">
+      <div class="dtrp-calendar">
+        <div class="calendar-header">
+          <span class="dtrp-sr-only" aria-live="polite">{{ view === 'days' ? monthTitle + ' ' + viewYear : '' }}</span>
+          <div class="calendar-pickers">
+            <button
+              type="button"
+              class="calendar-btn monthpicker-trigger"
+              data-testid="dtrp-month-switch"
+              (click)="showMonths()"
+            >
+              {{ monthTitle }}
+            </button>
+            <button
+              type="button"
+              class="calendar-btn yearpicker-trigger"
+              data-testid="dtrp-year-switch"
+              (click)="showYears()"
+            >
+              {{ viewYear }}
+            </button>
+          </div>
+          <div class="calendar-switchers">
+            <button
+              type="button"
+              class="calendar-btn switcher"
+              [attr.aria-label]="texts.previous"
+              data-testid="dtrp-prev"
+              (click)="shift(-1)"
+            >
+              <cds-icon shape="angle" direction="left"></cds-icon>
+            </button>
+            <button
+              type="button"
+              class="calendar-btn switcher"
+              [attr.aria-label]="texts.today"
+              data-testid="dtrp-today"
+              (click)="goToToday()"
+            >
+              <cds-icon shape="event"></cds-icon>
+            </button>
+            <button
+              type="button"
+              class="calendar-btn switcher"
+              [attr.aria-label]="texts.next"
+              data-testid="dtrp-next"
+              (click)="shift(1)"
+            >
+              <cds-icon shape="angle" direction="right"></cds-icon>
+            </button>
+          </div>
+        </div>
+        @if (view === 'months') {
+          <div class="monthpicker dtrp-picker" (keydown)="onPickerKeydown($event)">
+            <div class="months" data-testid="dtrp-months">
+              @for (name of monthNames; track $index) {
+                <button
+                  type="button"
+                  class="month dtrp-picker-item"
+                  [class.is-selected]="$index === viewMonth"
+                  (click)="selectMonth($index)"
+                >
+                  {{ name }}
+                </button>
+              }
+            </div>
+          </div>
+        } @else if (view === 'years') {
+          <div class="yearpicker dtrp-picker" (keydown)="onPickerKeydown($event)">
+            <div class="years" data-testid="dtrp-years">
+              @for (year of years; track year) {
+                <button
+                  type="button"
+                  class="year dtrp-picker-item"
+                  [class.is-selected]="year === viewYear"
+                  (click)="selectYear(year)"
+                >
+                  {{ year }}
+                </button>
+              }
+            </div>
+          </div>
+        } @else {
+          <table class="calendar-table" role="grid" [attr.aria-label]="monthTitle + ' ' + viewYear">
+            <thead>
+              <tr>
+                @for (weekday of weekdays; track $index) {
+                  <th class="weekday" role="columnheader">{{ weekday }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (week of weeks; track $index) {
+                <tr>
+                  @for (day of week; track $index) {
+                    <td
+                      class="calendar-cell"
+                      role="gridcell"
+                      [attr.aria-selected]="day ? isStart(day) || isEnd(day) || inRange(day) : null"
+                    >
+                      @if (day) {
+                        <button
+                          type="button"
+                          class="day-btn"
+                          data-testid="dtrp-day"
+                          [class.is-selected]="(isStart(day) || isEnd(day)) && !draft.end"
+                          [class.is-start-range]="draft.end && isStart(day)"
+                          [class.is-end-range]="draft.end && isEnd(day)"
+                          [class.in-range]="inRange(day)"
+                          [class.is-today]="isToday(day)"
+                          [class.is-disabled]="isDisabledDay(day)"
+                          [attr.aria-pressed]="isStart(day) || isEnd(day)"
+                          [attr.aria-current]="isToday(day) ? 'date' : null"
+                          [disabled]="isDisabledDay(day)"
+                          [attr.tabindex]="isFocusable(day) ? 0 : -1"
+                          (click)="selectDay(day)"
+                          (keydown)="onDayKeydown($event, day)"
+                        >
+                          {{ day.getDate() }}
+                        </button>
+                      }
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+
+      <div class="dtrp-times">
+        @for (side of sides; track side) {
+          <div class="dtrp-time" [attr.data-testid]="'dtrp-time-' + side">
+            <h4 class="dtrp-time-title">{{ side === 'from' ? texts.fromTime : texts.toTime }}</h4>
+            <div class="dtrp-time-fields">
+              @for (unit of units; track unit; let last = $last) {
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="2"
+                  class="dtrp-unit"
+                  [class.active]="activeUnit[side] === unit"
+                  [attr.aria-label]="unitLabel(side, unit)"
+                  [attr.data-testid]="'dtrp-' + side + '-' + unit"
+                  [value]="unitText(side, unit)"
+                  (focus)="setActive(side, unit); selectAll($any($event.target))"
+                  (keydown)="onUnitKeydown($event, side, unit)"
+                  (change)="onUnitInput(side, unit, $any($event.target))"
+                />
+                @if (!last) {
+                  <span class="dtrp-colon">:</span>
+                }
+              }
+              @if (use12h) {
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline dtrp-period"
+                  [attr.data-testid]="'dtrp-' + side + '-period'"
+                  (click)="togglePeriod(side)"
+                >
+                  {{ isPm(side) ? periods.pm : periods.am }}
+                </button>
+              }
+              <button
+                type="button"
+                class="btn btn-icon btn-link dtrp-remove"
+                [attr.aria-label]="texts.removeTime + ' (' + (side === 'from' ? texts.fromTime : texts.toTime) + ')'"
+                [attr.data-testid]="'dtrp-' + side + '-remove'"
+                (click)="removeTime(side)"
+              >
+                <cds-icon shape="trash"></cds-icon>
+              </button>
+            </div>
+            <clr-date-time-clock
+              [unit]="activeUnit[side]"
+              [value]="clockValue(side)"
+              [hour12]="use12h"
+              (valueChange)="onClockChange(side, $event)"
+              (picked)="onClockPicked(side)"
+            ></clr-date-time-clock>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="dtrp-footer">
+      <span class="dtrp-summary" data-testid="dtrp-summary">{{ summary }}</span>
+      @if (draftErrorText) {
+        <span class="dtrp-error" role="alert" data-testid="dtrp-error">{{ draftErrorText }}</span>
+      }
+      <button type="button" class="btn btn-outline" data-testid="dtrp-cancel" (click)="cancel()">
+        {{ texts.cancel }}
+      </button>
+      <button type="button" class="btn btn-primary" data-testid="dtrp-apply" [disabled]="!canApply" (click)="apply()">
+        {{ texts.apply }}
+      </button>
+    </div>
+  </div>
+}
