@@ -332,6 +332,17 @@
     <clr-code-snippet [clrCode]="reactiveDemo"></clr-code-snippet>
     <clr-code-snippet [clrCode]="reactiveTsDemo"></clr-code-snippet>
 
+    <h3>Presets</h3>
+    <p>
+      Pass <code class="clr-code">rangeOptions</code> to offer quick picks like "Today" or "Last 7 days". A preset
+      includes the times of day and is highlighted while the staged range equals it.
+    </p>
+    <div class="demo-block">
+      <clr-date-time-range-picker [(ngModel)]="rangePresets" [rangeOptions]="rangeOptions" />
+    </div>
+    <clr-code-snippet [clrCode]="presetsDemo"></clr-code-snippet>
+    <clr-code-snippet [clrCode]="presetsTsDemo"></clr-code-snippet>
+
     <h3>Disabled</h3>
     <p>Disable the form control to prevent opening the popover and editing the text.</p>
     <div class="demo-block">

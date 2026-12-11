@@ -55,6 +55,13 @@ import {
 
 ClarityIcons.addIcons(angleIcon, calendarIcon, eventIcon, trashIcon);
 
+/** A preset range, shown as a quick pick next to the calendar (analogous to Clarity's DateRangeOption). */
+export interface ClrDateTimeRangeOption {
+  label: string;
+  /** Start and end, including the times of day. */
+  value: [Date, Date];
+}
+
 export type DateTimeSide = 'from' | 'to';
 type CalendarView = 'days' | 'months' | 'years';
 
@@ -124,6 +131,9 @@ export class ClrDateTimeRangePickerComponent implements ControlValueAccessor, Va
   @Input() public max: Date | null = null;
 
   @Input() public placeholder = '';
+
+  /** Preset ranges offered next to the calendar. Selecting one stages it; Apply confirms. */
+  @Input() public rangeOptions: ClrDateTimeRangeOption[] = [];
 
   /** Overrides for the built-in texts. Apply, cancel, previous and next default to Clarity's common strings. */
   @Input() public set labels(value: Partial<DateTimeRangePickerLabels> | null) {
@@ -298,6 +308,24 @@ export class ClrDateTimeRangePickerComponent implements ControlValueAccessor, Va
     this.document.addEventListener('click', this.outsideClick);
     this.cdr.detectChanges();
     this.focusDay();
+  }
+
+  protected selectRangeOption(option: ClrDateTimeRangeOption): void {
+    const [start, end] = option.value.map(date => new Date(date.getTime()));
+    this.draft = { start, end };
+    this.times = { from: this.toParts(start), to: this.toParts(end) };
+    this.viewYear = start.getFullYear();
+    this.viewMonth = start.getMonth();
+    this.focusedDay = start;
+    this.clampFocusedDay();
+    this.view = 'days';
+  }
+
+  protected isOptionActive(option: ClrDateTimeRangeOption): boolean {
+    const { start, end } = this.draft;
+    const sameSecond = (a: Date, b: Date | null) =>
+      !!b && Math.floor(a.getTime() / 1000) === Math.floor(b.getTime() / 1000);
+    return sameSecond(option.value[0], start) && sameSecond(option.value[1], end);
   }
 
   protected togglePopover(): void {

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { ClrDateTimeRangePickerComponent } from './date-time-range-picker.component';
+import { ClrDateTimeRangeOption, ClrDateTimeRangePickerComponent } from './date-time-range-picker.component';
 import { DateTimeRange } from './date-time-range.utils';
 
 @Component({
@@ -11,6 +11,23 @@ import { DateTimeRange } from './date-time-range.utils';
 })
 class HostComponent {
   range: DateTimeRange | null = { start: new Date(2026, 11, 10, 13, 20, 43), end: new Date(2026, 11, 24, 17, 25, 57) };
+}
+
+@Component({
+  template: `<clr-date-time-range-picker
+    [(ngModel)]="range"
+    [rangeOptions]="options"
+    [showSeconds]="true"
+    [hour12]="false"
+  />`,
+  imports: [ClrDateTimeRangePickerComponent, FormsModule],
+})
+class PresetHostComponent {
+  range: DateTimeRange | null = null;
+  options: ClrDateTimeRangeOption[] = [
+    { label: 'Early', value: [new Date(2026, 5, 1, 8, 15, 0), new Date(2026, 5, 3, 9, 30, 0)] },
+    { label: 'Late', value: [new Date(2026, 6, 1, 0, 0, 0), new Date(2026, 6, 2, 23, 59, 59)] },
+  ];
 }
 
 @Component({
@@ -271,5 +288,25 @@ describe('ClrDateTimeRangePickerComponent validation', () => {
     expect(control.errors).toEqual({ dateTimeRangeIncomplete: true });
     control.setValue({ start: new Date(2026, 11, 9, 9, 0), end: new Date(2026, 11, 10, 9, 0) });
     expect(control.valid).toBe(true);
+  });
+
+  it('stages a preset range with its times and applies it on confirmation', () => {
+    const presetFixture = TestBed.createComponent(PresetHostComponent);
+    const root: HTMLElement = presetFixture.nativeElement;
+    presetFixture.detectChanges();
+    root.querySelector<HTMLElement>('[data-testid="dtrp-toggle"]')!.click();
+    presetFixture.detectChanges();
+    const options = Array.from(root.querySelectorAll<HTMLElement>('.dtrp-option'));
+    expect(options.length).toBe(2);
+    options[0].click();
+    presetFixture.detectChanges();
+    expect(presetFixture.componentInstance.range).toBeNull();
+    expect(options[0].classList).toContain('active');
+    expect((root.querySelector('[data-testid="dtrp-from-hours"]') as HTMLInputElement).value).toBe('08');
+    expect((root.querySelector('[data-testid="dtrp-to-minutes"]') as HTMLInputElement).value).toBe('30');
+    root.querySelector<HTMLElement>('[data-testid="dtrp-apply"]')!.click();
+    presetFixture.detectChanges();
+    expect(presetFixture.componentInstance.range!.start).toEqual(new Date(2026, 5, 1, 8, 15, 0));
+    expect(presetFixture.componentInstance.range!.end).toEqual(new Date(2026, 5, 3, 9, 30, 0));
   });
 });

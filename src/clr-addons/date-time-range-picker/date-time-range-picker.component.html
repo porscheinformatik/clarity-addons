@@ -33,6 +33,23 @@
 @if (open) {
   <div class="dtrp-popover" role="dialog" [attr.aria-label]="dialogLabel" data-testid="dtrp-popover">
     <div class="dtrp-body">
+      @if (rangeOptions.length) {
+        <ul class="dtrp-options" data-testid="dtrp-options">
+          @for (option of rangeOptions; track option.label) {
+            <li>
+              <button
+                type="button"
+                class="dtrp-option"
+                [class.active]="isOptionActive(option)"
+                [attr.aria-pressed]="isOptionActive(option)"
+                (click)="selectRangeOption(option)"
+              >
+                {{ option.label }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
       <div class="dtrp-calendar">
         <div class="calendar-header">
           <span class="dtrp-sr-only" aria-live="polite">{{ view === 'days' ? monthTitle + ' ' + viewYear : '' }}</span>

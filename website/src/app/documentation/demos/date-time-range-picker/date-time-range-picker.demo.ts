@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ClrDateTimeRangePickerComponent, DateTimeRange } from '@porscheinformatik/clr-addons';
+import { ClrDateTimeRangeOption, ClrDateTimeRangePickerComponent, DateTimeRange } from '@porscheinformatik/clr-addons';
 import { ClarityDocComponent } from '../clarity-doc';
 import { DocWrapper } from '../_doc-wrapper/doc-wrapper';
 import { CodeSnippet } from '../../../utils/code-snippet';
@@ -58,6 +58,25 @@ form = new FormGroup({
 });
 `;
 
+const PRESETS_DEMO = `
+<clr-date-time-range-picker [(ngModel)]="rangePresets" [rangeOptions]="rangeOptions" />
+`;
+
+const PRESETS_TS_DEMO = `
+const lastDays = (days: number): [Date, Date] => {
+  const now = new Date();
+  return [
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() - days, 0, 0, 0),
+    new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59),
+  ];
+};
+
+rangeOptions: ClrDateTimeRangeOption[] = [
+  { label: 'Today', value: lastDays(0) },
+  { label: 'Last 7 days', value: lastDays(6) },
+];
+`;
+
 const DISABLED_DEMO = `
 <clr-date-time-range-picker [formControl]="disabledControl" />
 `;
@@ -84,6 +103,15 @@ clear(): void {
 }
 `;
 
+/** Whole days up to today, from 00:00:00 to 23:59:59. */
+const lastDays = (days: number): [Date, Date] => {
+  const now = new Date();
+  return [
+    new Date(now.getFullYear(), now.getMonth(), now.getDate() - days, 0, 0, 0),
+    new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59),
+  ];
+};
+
 @Component({
   selector: 'clr-date-time-range-picker-demo',
   templateUrl: './date-time-range-picker.demo.html',
@@ -106,6 +134,12 @@ export class DateTimeRangePickerDemo extends ClarityDocComponent {
   };
   rangeMinMax: DateTimeRange | null = null;
   rangeProgrammatic: DateTimeRange | null = null;
+  rangePresets: DateTimeRange | null = null;
+  rangeOptions: ClrDateTimeRangeOption[] = [
+    { label: 'Today', value: lastDays(0) },
+    { label: 'Last 7 days', value: lastDays(6) },
+    { label: 'Last 30 days', value: lastDays(29) },
+  ];
   min = new Date(2026, 0, 1);
   max = new Date(2026, 11, 31, 23, 59, 59);
   form = new FormGroup({
@@ -125,6 +159,8 @@ export class DateTimeRangePickerDemo extends ClarityDocComponent {
   minMaxTsDemo = MIN_MAX_TS_DEMO;
   reactiveDemo = REACTIVE_DEMO;
   reactiveTsDemo = REACTIVE_TS_DEMO;
+  presetsDemo = PRESETS_DEMO;
+  presetsTsDemo = PRESETS_TS_DEMO;
   disabledDemo = DISABLED_DEMO;
   disabledTsDemo = DISABLED_TS_DEMO;
   programmaticDemo = PROGRAMMATIC_DEMO;
