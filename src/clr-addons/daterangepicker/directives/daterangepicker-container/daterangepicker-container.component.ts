@@ -52,6 +52,9 @@ ClarityIcons.addIcons(calendarIcon, exclamationCircleIcon, checkCircleIcon, wind
 /**
  * Daterangepicker container.
  */
+/**
+ * @deprecated Use the Clarity `clr-date-range-container` (DateRangePicker) instead. If a time of day is needed, use `clr-date-time-range-picker`.
+ */
 @Component({
   selector: 'clr-daterangepicker-container',
   templateUrl: './daterangepicker-container.component.html',

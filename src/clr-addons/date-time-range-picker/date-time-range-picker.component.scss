@@ -1,0 +1,269 @@
+:host {
+  display: inline-block;
+  position: relative;
+}
+
+.dtrp-input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--cds-alias-object-border-color);
+  min-width: 18rem;
+
+  &.invalid {
+    border-bottom-color: var(--cds-alias-status-danger);
+  }
+}
+
+.dtrp-text {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0.1rem 0.25rem;
+  font: inherit;
+  outline: none;
+}
+
+.dtrp-toggle {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dtrp-popover {
+  position: absolute;
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  margin-top: 0.2rem;
+  padding: 0.6rem;
+  background: var(--cds-alias-object-container-background);
+  border: 1px solid var(--cds-alias-object-border-color);
+  border-radius: 0.125rem;
+  box-shadow: 0 0.125rem 0.5rem var(--cds-alias-object-shadow-300);
+
+  // one blue for calendar and clock
+  --clr-calendar-active-cell-background-color: var(--cds-alias-status-primary);
+  --clr-calendar-active-focus-cell-background-color: var(--cds-alias-status-primary);
+  --clr-calendar-btn-picker-trigger-color: var(--cds-alias-status-primary);
+  --clr-calendar-btn-color: var(--cds-alias-status-primary);
+  --clr-calendar-range-cell-background-color: var(--cds-alias-status-primary-tint);
+}
+
+.dtrp-layout {
+  display: flex;
+  gap: 1rem;
+}
+
+.dtrp-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.dtrp-popover .day-btn {
+  // today marker must not clash with the filled start/end/selected cell
+  &.is-today.is-selected,
+  &.is-today.is-start-range,
+  &.is-today.is-end-range {
+    border-color: transparent;
+    background-clip: padding-box;
+  }
+
+  &.is-selected:focus,
+  &.is-start-range:focus,
+  &.is-end-range:focus {
+    background-color: var(--clr-calendar-active-focus-cell-background-color);
+    // white inner ring: visible on the filled cell without a second blue/white ring
+    outline: 2px solid var(--cds-alias-object-container-background);
+    outline-offset: -3px;
+  }
+}
+
+.dtrp-body {
+  display: flex;
+  gap: 1rem;
+}
+
+.dtrp-options {
+  flex: 0 0 9.5rem;
+  align-self: stretch;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--cds-alias-object-container-background-tint);
+  border-radius: 0.125rem;
+}
+
+.dtrp-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  color: var(--cds-alias-typography-color-300);
+
+  &:hover {
+    background: var(--cds-alias-object-interaction-background-hover);
+    color: var(--cds-alias-typography-color-400);
+  }
+
+  &.active {
+    background: var(--cds-alias-status-primary-tint);
+    color: var(--cds-alias-typography-color-400);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.15rem;
+      top: 0.3rem;
+      bottom: 0.3rem;
+      width: 0.2rem;
+      border-radius: 0.1rem;
+      background: var(--cds-alias-status-primary);
+    }
+  }
+}
+
+.dtrp-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 15rem;
+}
+
+.dtrp-picker {
+  flex: 1;
+}
+
+.dtrp-times {
+  display: flex;
+  gap: 1rem;
+  border-left: 1px solid var(--cds-alias-object-border-color);
+  padding-left: 1rem;
+}
+
+.dtrp-time-title {
+  margin: 0;
+  // same row height as the calendar header so both titles share one center line
+  display: flex;
+  align-items: center;
+  height: 1.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--cds-alias-typography-color-400);
+}
+
+.dtrp-time-fields {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+
+  .dtrp-period {
+    margin: 0 0 0 0.45rem;
+    min-width: 0;
+    height: 1.2rem;
+    line-height: 1.2rem;
+    padding: 0 0.4rem;
+    font-size: 0.55rem;
+  }
+
+  .dtrp-remove {
+    // the trash glyph has ~1.8px inner whitespace; compensate so the visible gap is 12px
+    padding-left: 0.31rem;
+  }
+}
+
+.dtrp-unit {
+  width: 1.6rem;
+  text-align: center;
+  border: 0;
+  border-bottom: 1px solid var(--cds-alias-object-interaction-border-color);
+  margin-bottom: 1px;
+  background: transparent;
+  color: var(--cds-alias-typography-color-400);
+  font: inherit;
+  outline: none;
+
+  &.active,
+  &:focus {
+    border-bottom: 2px solid var(--cds-alias-status-primary);
+    margin-bottom: 0;
+  }
+}
+
+clr-date-time-clock {
+  display: block;
+  width: 9rem;
+  margin-top: 0.4rem;
+
+  ::ng-deep {
+    .clock-face {
+      width: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .clock-bg {
+      fill: var(--cds-alias-object-container-background-tint);
+    }
+
+    .clock-inner {
+      fill: var(--cds-alias-object-container-background);
+    }
+
+    .clock-hand {
+      stroke: var(--cds-alias-status-primary);
+      stroke-width: 3;
+    }
+
+    .clock-center {
+      fill: var(--cds-alias-status-primary);
+    }
+
+    .clock-knob {
+      fill: var(--cds-alias-status-primary);
+    }
+
+    .clock-label {
+      font-size: 11px;
+      pointer-events: none;
+      user-select: none;
+
+      &.selected {
+        fill: var(--cds-alias-typography-color-100);
+      }
+    }
+  }
+}
+
+.dtrp-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--cds-alias-object-border-color);
+  padding-top: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.dtrp-summary {
+  flex: 1;
+}
+
+.dtrp-error {
+  order: -1;
+  flex-basis: 100%;
+  color: var(--cds-alias-status-danger);
+}
+
+.dtrp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

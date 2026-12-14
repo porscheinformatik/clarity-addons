@@ -264,6 +264,14 @@ const documentationRoutes: Routes = [
         },
       },
       {
+        path: 'date-time-range-picker',
+        loadComponent: () =>
+          import('./demos/date-time-range-picker/date-time-range-picker.demo').then(m => m.DateTimeRangePickerDemo),
+        data: {
+          browserTitle: 'DateTimeRangePicker',
+        },
+      },
+      {
         path: 'html-editor',
         loadChildren: () => import('./demos/html-editor/html-editor.demo.module').then(m => m.HtmlEditorDemoModule),
         data: {

@@ -1,0 +1,44 @@
+<svg
+  class="clock-face"
+  viewBox="0 0 200 200"
+  tabindex="-1"
+  aria-hidden="true"
+  data-testid="clock-face"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointercancel)="onPointerCancel()"
+  (lostpointercapture)="onPointerCancel()"
+>
+  <circle cx="100" cy="100" r="96" class="clock-bg" />
+  <circle cx="100" cy="100" r="64" class="clock-inner" />
+  <line x1="100" y1="100" [attr.x2]="handX" [attr.y2]="handY" class="clock-hand" />
+  <circle cx="100" cy="100" r="4" class="clock-center" />
+  <circle [attr.cx]="handX" [attr.cy]="handY" r="14" class="clock-knob" />
+  @for (label of labels; track label.text + label.x) {
+    @if (!isCovered(label)) {
+      <text
+        [attr.x]="label.x"
+        [attr.y]="label.y"
+        text-anchor="middle"
+        dominant-baseline="central"
+        class="clock-label"
+        [class.selected]="isSelected(label)"
+      >
+        {{ label.text }}
+      </text>
+    }
+  }
+  @if (knobText) {
+    <text
+      [attr.x]="handX"
+      [attr.y]="handY"
+      text-anchor="middle"
+      dominant-baseline="central"
+      class="clock-label selected"
+      data-testid="clock-knob-text"
+    >
+      {{ knobText }}
+    </text>
+  }
+</svg>
