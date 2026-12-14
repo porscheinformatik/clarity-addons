@@ -65,12 +65,16 @@
   &.is-today.is-start-range,
   &.is-today.is-end-range {
     border-color: transparent;
+    background-clip: padding-box;
   }
 
+  &.is-selected:focus,
   &.is-start-range:focus,
   &.is-end-range:focus {
-    background: var(--clr-calendar-active-focus-cell-background-color);
-    outline-offset: -0.15rem;
+    background-color: var(--clr-calendar-active-focus-cell-background-color);
+    // white inner ring: visible on the filled cell without a second blue/white ring
+    outline: 2px solid var(--cds-alias-object-container-background);
+    outline-offset: -3px;
   }
 }
 
