@@ -165,7 +165,8 @@
   }
 
   .dtrp-remove {
-    padding-left: 0.4rem;
+    // the trash glyph has ~1.8px inner whitespace; compensate so the visible gap is 12px
+    padding-left: 0.31rem;
   }
 }
 
