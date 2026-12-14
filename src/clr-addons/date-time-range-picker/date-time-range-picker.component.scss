@@ -59,6 +59,21 @@
   min-width: 0;
 }
 
+.dtrp-popover .day-btn {
+  // today marker must not clash with the filled start/end/selected cell
+  &.is-today.is-selected,
+  &.is-today.is-start-range,
+  &.is-today.is-end-range {
+    border-color: transparent;
+  }
+
+  &.is-start-range:focus,
+  &.is-end-range:focus {
+    background: var(--clr-calendar-active-focus-cell-background-color);
+    outline-offset: -0.15rem;
+  }
+}
+
 .dtrp-body {
   display: flex;
   gap: 1rem;
