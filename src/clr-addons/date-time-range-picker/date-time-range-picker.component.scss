@@ -147,6 +147,12 @@
 
 .dtrp-time-title {
   margin: 0;
+  // same row height as the calendar header so both titles share one center line
+  display: flex;
+  align-items: center;
+  height: 1.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
   color: var(--cds-alias-typography-color-400);
 }
 
