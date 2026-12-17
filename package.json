@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@angular/animations": "22.3.3",
-    "@angular/cdk": "22.3.3",
+    "@angular/cdk": "22.3.4",
     "@angular/common": "22.3.3",
     "@angular/compiler": "22.3.3",
     "@angular/core": "22.3.3",
@@ -70,10 +70,10 @@
     }
   },
   "devDependencies": {
-    "@angular-devkit/core": "22.3.1",
+    "@angular-devkit/core": "22.3.2",
     "@angular-eslint/builder": "22.8.0",
     "@angular/build": "^22.3.0",
-    "@angular/cli": "22.3.1",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.3",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "10.0.1",
