@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnDestroy,
+  Output,
+  ChangeDetectionStrategy,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ClarityIcons,
   ClrCheckboxModule,
@@ -24,11 +34,14 @@ interface FilterValue {
   templateUrl: './enum-filter.component.html',
   styleUrls: ['./enum-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrCheckboxModule, FormsModule, ClrCommonFormsModule],
+  imports: [NgTemplateOutlet, ClrIcon, ClrCheckboxModule, FormsModule, ClrCommonFormsModule],
 })
 export class ClrEnumFilterComponent<T extends { [key: string]: any }>
   implements ClrDatagridFilterInterface<T>, OnDestroy
 {
+  /** Template of the filter UI, so it can be rendered elsewhere (e.g. in the filter manager). */
+  @ViewChild('filterContent', { static: true }) readonly filterTemplate: TemplateRef<unknown>;
+
   @Input('clrProperty') property = '';
 
   @Input('clrEmptyValuesTranslation')

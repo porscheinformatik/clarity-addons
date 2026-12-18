@@ -8,11 +8,19 @@
 >
   <clr-dg-column [clrDgField]="'hideableCol'">
     <ng-template clrDgHideableColumn>Hideable String</ng-template>
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="hideableCol"></clr-string-filter>
+    </clr-dg-filter>
   </clr-dg-column>
   <clr-dg-column [clrDgFieldKey]="'hideableCol2'">
     <ng-template clrDgHideableColumn>Hideable /wo filter</ng-template>
   </clr-dg-column>
-  <clr-dg-column [clrDgField]="'numericCol'" clrDgColType="number">Numeric</clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" clrDgColType="number"
+    >Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
   <clr-dg-column [clrDgField]="'dateCol'"
     >Date
     <clr-dg-filter>
@@ -50,11 +58,19 @@
 >
   <clr-dg-column [clrDgField]="'hideableCol'">
     <ng-template clrDgHideableColumn>Hideable String</ng-template>
+    <clr-dg-filter>
+      <clr-string-filter clrProperty="hideableCol"></clr-string-filter>
+    </clr-dg-filter>
   </clr-dg-column>
   <clr-dg-column [clrDgFieldKey]="'hideableCol2'">
     <ng-template clrDgHideableColumn>Hideable /wo filter</ng-template>
   </clr-dg-column>
-  <clr-dg-column [clrDgField]="'numericCol'" clrDgColType="number">Numeric</clr-dg-column>
+  <clr-dg-column [clrDgField]="'numericCol'" clrDgColType="number"
+    >Numeric
+    <clr-dg-filter>
+      <clr-numeric-filter clrProperty="numericCol"></clr-numeric-filter>
+    </clr-dg-filter>
+  </clr-dg-column>
   <clr-dg-column [clrDgField]="'dateCol'"
     >Date
     <clr-dg-filter>

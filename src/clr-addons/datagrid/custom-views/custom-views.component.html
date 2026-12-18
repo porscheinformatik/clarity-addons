@@ -1,0 +1,162 @@
+<button
+  type="button"
+  class="btn btn-sm btn-outline custom-views-button"
+  [attr.aria-expanded]="open"
+  data-testid="custom-views-button"
+  (click)="toggle()"
+>
+  <cds-icon shape="list"></cds-icon>
+  {{ activeView?.name ?? text.buttonLabel }}{{ modified ? ' (*)' : '' }}
+  <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+</button>
+@if (open) {
+  <div class="custom-views-popover" role="menu" [attr.aria-label]="text.buttonLabel" data-testid="custom-views-popover">
+    <div class="custom-views-section">{{ text.currentViewLabel }}</div>
+    @if (!activeView || !isUserView(activeView) || modified) {
+      <button
+        type="button"
+        class="custom-views-item custom-views-indent"
+        data-testid="custom-views-save-item"
+        (click)="openDialog('save')"
+      >
+        {{ text.saveLabel }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="custom-views-item custom-views-indent custom-views-edit"
+        [class.expanded]="editOpen"
+        data-testid="custom-views-edit"
+        (click)="toggleEdit()"
+      >
+        {{ text.editLabel }}
+        <cds-icon shape="angle" direction="right" size="12"></cds-icon>
+      </button>
+      @if (editOpen) {
+        <div class="custom-views-submenu" [class.flyout-right]="submenuRight" role="menu">
+          <button
+            type="button"
+            class="custom-views-item"
+            data-testid="custom-views-rename"
+            (click)="openDialog('rename')"
+          >
+            {{ text.renameLabel }}
+          </button>
+          <button type="button" class="custom-views-item" data-testid="custom-views-duplicate" (click)="duplicate()">
+            {{ text.duplicateLabel }}
+          </button>
+          <button
+            type="button"
+            class="custom-views-item"
+            data-testid="custom-views-remove"
+            (click)="openDialog('remove')"
+          >
+            {{ text.removeLabel }}
+          </button>
+        </div>
+      }
+    }
+    @if (views.length) {
+      <hr class="custom-views-separator" />
+      @for (view of views; track view.id) {
+        <button
+          type="button"
+          class="custom-views-item"
+          [class.active]="view.id === activeViewId"
+          [attr.data-testid]="'custom-view-' + view.id"
+          (click)="apply(view)"
+        >
+          {{ view.name }}
+        </button>
+      }
+    }
+    @if (predefinedViews.length) {
+      <hr class="custom-views-separator" />
+      @for (view of predefinedViews; track view.id) {
+        <button
+          type="button"
+          class="custom-views-item"
+          [class.active]="view.id === activeViewId"
+          [attr.data-testid]="'custom-view-' + view.id"
+          (click)="apply(view)"
+        >
+          {{ view.name }}
+        </button>
+      }
+    }
+  </div>
+}
+<clr-modal [clrModalOpen]="!!dialog" (clrModalOpenChange)="!$event && closeDialog()" clrModalSize="md">
+  <h3 class="modal-title">
+    @switch (dialog) {
+      @case ('rename') {
+        {{ text.renameTitle }}
+      }
+      @case ('remove') {
+        {{ text.removeTitle }}
+      }
+      @default {
+        {{ text.saveTitle }}
+      }
+    }
+  </h3>
+  <div class="modal-body" data-testid="custom-views-dialog">
+    @switch (dialog) {
+      @case ('remove') {
+        <p>
+          {{ text.removeText }} "<strong>{{ activeView?.name }}</strong
+          >"?
+        </p>
+      }
+      @case ('rename') {
+        <p>
+          "<strong>{{ activeView?.name }}</strong
+          >" {{ text.renameText }}
+        </p>
+      }
+      @default {
+        <p>{{ text.saveText }}</p>
+      }
+    }
+    @if (dialog && dialog !== 'remove') {
+      <div class="clr-form-control">
+        <label for="custom-views-dialog-name" class="clr-control-label">{{ text.designationLabel }}</label>
+        <div class="custom-views-dialog-field">
+          <input
+            id="custom-views-dialog-name"
+            type="text"
+            class="clr-input custom-views-dialog-name"
+            name="newViewName"
+            autocomplete="off"
+            [attr.list]="dialog === 'save' && views.length ? 'custom-views-names' : null"
+            [(ngModel)]="newViewName"
+            (keydown.enter)="confirmDialog()"
+            data-testid="custom-views-name"
+          />
+          @if (dialog === 'save' && views.length) {
+            <cds-icon shape="angle" direction="down" size="12" class="custom-views-dialog-chevron"></cds-icon>
+            <datalist id="custom-views-names">
+              @for (view of views; track view.id) {
+                <option [value]="view.name"></option>
+              }
+            </datalist>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-outline" data-testid="custom-views-cancel" (click)="closeDialog()">
+      {{ text.cancelLabel }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="confirmDisabled"
+      data-testid="custom-views-confirm"
+      (click)="confirmDialog()"
+    >
+      {{ dialog === 'remove' ? text.removeLabel : text.confirmLabel }}
+    </button>
+  </div>
+</clr-modal>

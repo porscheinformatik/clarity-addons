@@ -11,6 +11,8 @@ import {
   ColumnHiddenStatePersistenceDirective,
   ClrDateFilterComponent,
   ClrEnumFilterComponent,
+  ClrStringFilterComponent,
+  ClrNumericFilterComponent,
 } from '@porscheinformatik/clr-addons';
 
 interface DatagridType {
@@ -32,6 +34,8 @@ interface DatagridType {
     ColumnHiddenStatePersistenceDirective,
     ClrDateFilterComponent,
     ClrEnumFilterComponent,
+    ClrStringFilterComponent,
+    ClrNumericFilterComponent,
     CommonModule,
     ClarityModule,
     FormsModule,

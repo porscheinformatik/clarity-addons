@@ -120,6 +120,17 @@ describe('ClrNumericFilterComponent', () => {
     component.ngOnDestroy();
   }));
 
+  it('restores a persisted state assigned as low and high', fakeAsync(() => {
+    const component = fixture.componentInstance.component;
+    component.low = 2;
+    component.high = 6;
+    tick();
+
+    expect(component.state).toEqual(expect.objectContaining({ low: 2, high: 6 }));
+    expect(component.accepts({ amount: 5 })).toBe(true);
+    expect(component.accepts({ amount: 10 })).toBe(false);
+  }));
+
   it('supports nested properties via clrProperty', fakeAsync(() => {
     const component = fixture.componentInstance.component;
     component.property = 'nested.amount';
