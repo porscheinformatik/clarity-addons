@@ -3,6 +3,8 @@
 @include mixins.exports('multilingual.clr-addons') {
   .clr-multilingual {
     --clr-multilingual-selector-width: 3.2rem;
+    // a bit wider than the row height, so the icon-only pill is not a circle
+    --clr-multilingual-icon-only-width: calc(var(--clr-base-row-height-20) * 1.4);
 
     .clr-control-container {
       display: flex;
@@ -15,6 +17,15 @@
       max-width: var(--clr-multilingual-selector-width);
       --clr-btn-border-radius: calc(var(--clr-base-row-height-20) / 2);
 
+      // the row height shrinks in compact density, the standard button icon size does not
+      &.btn cds-icon:not([size]) {
+        height: calc(var(--clr-base-row-height-20) * 0.8);
+        width: calc(var(--clr-base-row-height-20) * 0.8);
+        min-height: 0;
+        min-width: 0;
+        flex: none;
+      }
+
       &:focus {
         outline: none;
         color: var(--clr-btn-default-outline-hover-color);
@@ -26,6 +37,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    // read-only mode renders the selector without an input/textarea wrapper
+    .clr-control-container > clr-multilingual-selector {
+      &.clr-multilingual-selector-icon-only {
+        --clr-multilingual-selector-width: var(--clr-multilingual-icon-only-width);
+      }
     }
 
     .clr-input-wrapper,
@@ -54,7 +72,7 @@
       }
 
       &:has(> clr-multilingual-selector.clr-multilingual-selector-icon-only) {
-        --clr-multilingual-selector-width: var(--clr-base-row-height-20);
+        --clr-multilingual-selector-width: var(--clr-multilingual-icon-only-width);
 
         .clr-input {
           padding-left: calc(var(--clr-base-horizontal-offset-s) + var(--clr-multilingual-selector-width) + 0.6rem);
