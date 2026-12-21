@@ -1,4 +1,5 @@
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, TemplateRef, ViewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ClarityIcons,
   ClrCommonFormsModule,
@@ -22,9 +23,20 @@ ClarityIcons.addIcons(trashIcon);
   templateUrl: './date-filter.component.html',
   styleUrls: ['./date-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ClrIcon, ClrDatepickerModule, ClrCommonFormsModule, ClrDateTimeContainer, FormsModule, ClrTimeInput],
+  imports: [
+    NgTemplateOutlet,
+    ClrIcon,
+    ClrDatepickerModule,
+    ClrCommonFormsModule,
+    ClrDateTimeContainer,
+    FormsModule,
+    ClrTimeInput,
+  ],
 })
 export class ClrDateFilterComponent<T extends { [key: string]: any }> implements ClrDatagridFilterInterface<T> {
+  /** Template of the filter UI, so it can be rendered elsewhere (e.g. in the filter manager). */
+  @ViewChild('filterContent', { static: true }) readonly filterTemplate: TemplateRef<unknown>;
+
   private nestedProp: NestedProperty;
   @Input()
   timeActive = false;

@@ -5,3 +5,6 @@ export * from './date-filter';
 export * from './string-filter';
 export * from './numeric-filter';
 export * from './placeholder';
+export * from './filter-manager';
+export * from './custom-views';
+export * from './util/filter-with-template';

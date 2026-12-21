@@ -678,3 +678,12 @@ clr-tooltip-content.clr-tooltip-fit-content {
 
 // Has to be at the bottom to override the styles from the above properly
 @include meta.load-css('mobile');
+
+// Like the export button, filter manager and custom views float to the right of the datagrid action bar
+// (first in the DOM is the rightmost)
+.datagrid-action-bar {
+  clr-datagrid-filter-manager,
+  clr-datagrid-custom-views {
+    float: right;
+  }
+}

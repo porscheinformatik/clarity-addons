@@ -35,6 +35,8 @@ import { ClrFormModule } from './abstract-form-component';
 import { ClrDropdownOverflowModule } from './dropdown';
 import {
   ClrDatagridColumnReorderModule,
+  ClrDatagridCustomViewsComponent,
+  ClrDatagridFilterManagerComponent,
   ClrDatagridPlaceholderText,
   ClrDatagridStatePersistenceModule,
   ClrDateFilterModule,
@@ -66,6 +68,8 @@ import { CngInputSuffixDirective } from './input-suffix';
     ClrKeyboardNavAltMnemonicDirective,
     CngInputSuffixDirective,
     ClrDatagridPlaceholderText,
+    ClrDatagridFilterManagerComponent,
+    ClrDatagridCustomViewsComponent,
   ],
   exports: [
     ClrViewEditSectionModule,
@@ -115,6 +119,8 @@ import { CngInputSuffixDirective } from './input-suffix';
     ClrProgressCircleModule,
     CngInputSuffixDirective,
     ClrDatagridPlaceholderText,
+    ClrDatagridFilterManagerComponent,
+    ClrDatagridCustomViewsComponent,
   ],
 })
 export class ClrAddonsModule {}
