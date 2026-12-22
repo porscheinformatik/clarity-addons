@@ -71,7 +71,7 @@
   },
   "devDependencies": {
     "@angular-devkit/core": "22.3.2",
-    "@angular-eslint/builder": "22.8.0",
+    "@angular-eslint/builder": "22.9.0",
     "@angular/build": "^22.3.0",
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
