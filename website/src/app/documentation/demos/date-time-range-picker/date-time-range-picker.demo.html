@@ -15,7 +15,7 @@
       <p>
         The calendar looks and behaves like the Clarity date range picker: the first click selects the start day, the
         second click the end day (a second click before the start day swaps both). Next to the calendar there is one
-        time panel for the start ("From time") and one for the end ("To time"). A summary of the staged range is shown
+        time panel for the start ("Start time") and one for the end ("End time"). A summary of the staged range is shown
         in the footer together with the <em>Cancel</em> and <em>Apply</em> buttons.
       </p>
 
@@ -46,7 +46,7 @@
           inner ring (00, 13-23).
         </li>
         <li>
-          The trash button resets the time: "From time" to <code class="clr-code">00:00:00</code> and "To time" to
+          The trash button resets the time: "Start time" to <code class="clr-code">00:00:00</code> and "End time" to
           <code class="clr-code">23:59:59</code>, i.e. the whole day is covered.
         </li>
         <li>When picking days the entered times are kept. A first selection starts with the whole day.</li>
@@ -70,8 +70,8 @@
 
       <h3>Keyboard operation</h3>
       <p>
-        The tab order is: input, calendar button, calendar (header buttons, then the focused day), "From time" hour,
-        minute, second, AM/PM and remove, "To time" hour, minute, second, AM/PM and remove, Cancel and Apply.
+        The tab order is: input, calendar button, calendar (header buttons, then the focused day), "Start time" hour,
+        minute, second, AM/PM and remove, "End time" hour, minute, second, AM/PM and remove, Cancel and Apply.
       </p>
       <table class="table">
         <thead>
@@ -253,8 +253,8 @@
             <td class="left">
               Overrides the built-in texts: Apply, Cancel, Previous and Next (default to Clarity's
               <code class="clr-code">ClrCommonStringsService</code>, so they follow a global
-              <code class="clr-code">localize()</code>), Today, From time, To time, Remove time and the message for a
-              range that is not allowed. AM/PM and the names of the time units come from the locale.
+              <code class="clr-code">localize()</code>), Today, Start time, End time, Remove time, the Apply tooltip and
+              the message for a range that is not allowed. AM/PM and the names of the time units come from the locale.
             </td>
           </tr>
         </tbody>
@@ -345,8 +345,8 @@
 
     <h3>Presets with times</h3>
     <p>
-      Presets carry the times of day as well. These shift presets set the From and To time; the night shift ends on the
-      next day.
+      Presets carry the times of day as well. These shift presets set the Start and End time; the night shift ends on
+      the next day.
     </p>
     <div class="demo-block">
       <clr-date-time-range-picker [(ngModel)]="rangeShift" [rangeOptions]="shiftOptions" [hour12]="false" />

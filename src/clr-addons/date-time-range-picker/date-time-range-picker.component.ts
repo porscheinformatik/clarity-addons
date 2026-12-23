@@ -82,6 +82,7 @@ export interface DateTimeRangePickerLabels {
   toTime: string;
   removeTime: string;
   invalidRange: string;
+  applyIncomplete: string;
 }
 
 const DEFAULT_LABELS: DateTimeRangePickerLabels = {
@@ -90,10 +91,11 @@ const DEFAULT_LABELS: DateTimeRangePickerLabels = {
   previous: 'Previous',
   next: 'Next',
   today: 'Today',
-  fromTime: 'From time',
-  toTime: 'To time',
+  fromTime: 'Start time',
+  toTime: 'End time',
   removeTime: 'Remove time',
   invalidRange: 'The selected range is not allowed.',
+  applyIncomplete: 'Please select both a start date and an end date.',
 };
 
 const dayStart = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
@@ -216,6 +218,10 @@ export class ClrDateTimeRangePickerComponent implements ControlValueAccessor, Va
     return this.draft.start && this.draft.end
       ? formatRange(this.draft, this.locale, this.use12h, this.showSeconds)
       : '';
+  }
+
+  protected get applyHint(): string | null {
+    return this.draft.start && this.draft.end ? null : this.texts.applyIncomplete;
   }
 
   protected get canApply(): boolean {
@@ -371,6 +377,24 @@ export class ClrDateTimeRangePickerComponent implements ControlValueAccessor, Va
   protected onEscape(): void {
     if (this.open) {
       this.cancel();
+    }
+  }
+
+  /** Keeps Tab / Shift+Tab inside the dialog: the last control leads back to the first and vice versa. */
+  protected onPopoverTab(event: Event): void {
+    const popover = event.currentTarget as HTMLElement;
+    const tabbables = Array.from(
+      popover.querySelectorAll<HTMLElement>('button, input, [tabindex]:not([tabindex="-1"])')
+    ).filter(el => !(el as HTMLButtonElement).disabled && el.tabIndex >= 0);
+    const first = tabbables[0];
+    const last = tabbables[tabbables.length - 1];
+    const active = this.document.activeElement;
+    if (!first || !last) {
+      return;
+    }
+    if ((event as KeyboardEvent).shiftKey ? active === first : active === last) {
+      event.preventDefault();
+      ((event as KeyboardEvent).shiftKey ? last : first).focus();
     }
   }
 

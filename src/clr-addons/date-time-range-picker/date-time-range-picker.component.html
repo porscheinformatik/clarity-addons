@@ -31,7 +31,14 @@
 </div>
 
 @if (open) {
-  <div class="dtrp-popover" role="dialog" [attr.aria-label]="dialogLabel" data-testid="dtrp-popover">
+  <div
+    class="dtrp-popover"
+    role="dialog"
+    [attr.aria-label]="dialogLabel"
+    data-testid="dtrp-popover"
+    (keydown.tab)="onPopoverTab($event)"
+    (keydown.shift.tab)="onPopoverTab($event)"
+  >
     <div class="dtrp-layout">
       @if (rangeOptions.length) {
         <ul class="dtrp-options" data-testid="dtrp-options">
@@ -158,8 +165,7 @@
                               type="button"
                               class="day-btn"
                               data-testid="dtrp-day"
-                              [class.is-selected]="(isStart(day) || isEnd(day)) && !draft.end"
-                              [class.is-start-range]="draft.end && isStart(day)"
+                              [class.is-start-range]="isStart(day)"
                               [class.is-end-range]="draft.end && isEnd(day)"
                               [class.in-range]="inRange(day)"
                               [class.is-today]="isToday(day)"
@@ -248,15 +254,17 @@
           <button type="button" class="btn btn-outline" data-testid="dtrp-cancel" (click)="cancel()">
             {{ texts.cancel }}
           </button>
-          <button
-            type="button"
-            class="btn btn-primary"
-            data-testid="dtrp-apply"
-            [disabled]="!canApply"
-            (click)="apply()"
-          >
-            {{ texts.apply }}
-          </button>
+          <span [attr.title]="applyHint">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-testid="dtrp-apply"
+              [disabled]="!canApply"
+              (click)="apply()"
+            >
+              {{ texts.apply }}
+            </button>
+          </span>
         </div>
       </div>
     </div>
