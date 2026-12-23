@@ -104,6 +104,35 @@ describe('ClrDateTimeRangePickerComponent', () => {
     expect((q('dtrp-apply') as HTMLButtonElement).disabled).toBe(false);
   });
 
+  it('shows an apply tooltip while the range is incomplete', () => {
+    click('dtrp-toggle');
+    const day = (n: string) =>
+      Array.from(el.querySelectorAll<HTMLElement>('[data-testid="dtrp-day"]')).find(d => d.textContent!.trim() === n)!;
+    day('20').click();
+    fixture.detectChanges();
+    expect(q('dtrp-apply').parentElement!.getAttribute('title')).toBe(
+      'Please select both a start date and an end date.'
+    );
+    expect(day('20').classList).toContain('is-start-range');
+    expect(day('20').classList).not.toContain('is-end-range');
+    day('22').click();
+    fixture.detectChanges();
+    expect(q('dtrp-apply').parentElement!.getAttribute('title')).toBeNull();
+  });
+
+  it('keeps Tab inside the dialog', () => {
+    click('dtrp-toggle');
+    const popover = q('dtrp-popover');
+    const tabbables = Array.from(
+      popover.querySelectorAll<HTMLElement>('button, input, [tabindex]:not([tabindex="-1"])')
+    ).filter(e => !(e as HTMLButtonElement).disabled && e.tabIndex >= 0);
+    tabbables[tabbables.length - 1].focus();
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    popover.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(tabbables[0]);
+  });
+
   it('remove resets the time to the day boundary', () => {
     click('dtrp-toggle');
     click('dtrp-from-remove');
