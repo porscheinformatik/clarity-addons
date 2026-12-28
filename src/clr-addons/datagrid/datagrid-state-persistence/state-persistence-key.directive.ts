@@ -15,6 +15,7 @@ import {
 import {
   ClrDatagrid,
   ClrDatagridColumn,
+  DatagridStringFilter,
   ClrDatagridComparatorInterface,
   ClrDatagridFilter,
   ClrDatagridFilterInterface,
@@ -63,6 +64,16 @@ export class StatePersistenceKeyDirective implements AfterContentInit, OnDestroy
 
   @ContentChildren(ClrDatagridFilter, { descendants: true })
   customFilters: QueryList<ClrDatagridFilter>;
+
+  @ContentChildren(ClrDatagridFilter, { descendants: true, read: ElementRef })
+  customFilterRefs: QueryList<ElementRef<HTMLElement>>;
+
+  /** Clarity's `clr-dg-string-filter` with a custom filter function. */
+  @ContentChildren(DatagridStringFilter, { descendants: true })
+  clarityStringFilters: QueryList<DatagridStringFilter>;
+
+  @ContentChildren(DatagridStringFilter, { descendants: true, read: ElementRef })
+  clarityStringFilterRefs: QueryList<ElementRef<HTMLElement>>;
 
   @ContentChildren(ClrDatagridColumn, { read: ElementRef })
   gridColumnRefs: QueryList<ElementRef>;
@@ -181,7 +192,7 @@ export class StatePersistenceKeyDirective implements AfterContentInit, OnDestroy
 
     this.getAllFilters().forEach(({ name, filter }) => {
       if (filter.isActive()) {
-        column(name).filterValue = this.enrichFilterValue((filter.state ?? filter) as Record<string, unknown>);
+        column(name).filterValue = this.enrichFilterValue(this.getFilterState(filter));
       }
     });
 
@@ -270,34 +281,74 @@ export class StatePersistenceKeyDirective implements AfterContentInit, OnDestroy
     name: string;
     filter: ClrDatagridFilterInterface<unknown, unknown>;
     container?: ClrDatagridFilter;
+    column?: ClrDatagridColumn;
   }[] {
     const result: {
       name: string;
       filter: ClrDatagridFilterInterface<unknown, unknown>;
       container?: ClrDatagridFilter;
+      column?: ClrDatagridColumn;
     }[] = [];
-    this.datagrid.columns.forEach(col => {
+    this.datagrid.columns.forEach((col, index) => {
       if (!col.filter) {
         return;
       }
-      const name = col.field || this.getFilterPropertyName(col.filter);
-      if (name) {
-        result.push({ name, filter: col.filter });
-      }
+      // columns with a plain Clarity custom filter have neither a field nor a filter property
+      const name = col.field || this.getFilterPropertyName(col.filter) || `column-${index}`;
+      result.push({ name, filter: col.filter, column: col });
     });
-    this.customFilters?.forEach(custom => {
+    this.customFilters?.forEach((custom, index) => {
       const name = custom.filter ? this.getFilterPropertyName(custom.filter) : undefined;
       if (name && !result.some(entry => entry.name === name)) {
-        result.push({ name, filter: custom.filter, container: custom });
+        result.push({
+          name,
+          filter: custom.filter,
+          container: custom,
+          column: this.findColumn(this.customFilterRefs?.get(index)?.nativeElement),
+        });
       }
+    });
+    this.clarityStringFilters?.forEach((stringFilter, index) => {
+      const column = this.findColumn(this.clarityStringFilterRefs?.get(index)?.nativeElement);
+      const filter = stringFilter.filter;
+      if (!filter || result.some(entry => entry.filter === filter)) {
+        return;
+      }
+      const columnIndex = column ? this.datagrid.columns.toArray().indexOf(column) : index;
+      result.push({ name: column?.field || `column-${columnIndex}`, filter, column });
     });
     return result;
   }
 
-  private clearFilter(filter: ClrDatagridFilterInterface<unknown, unknown>): void {
-    const clearable = filter as unknown as { clearFilter?: () => void; clearFilters?: () => void };
-    if (filter.isActive()) {
-      (clearable.clearFilter ?? clearable.clearFilters)?.call(filter);
+  /** The column which contains the given element (undefined if it is outside of any). */
+  private findColumn(filterEl: HTMLElement | undefined): ClrDatagridColumn | undefined {
+    const columnIndex = this.gridColumnRefs?.toArray().findIndex(ref => ref.nativeElement.contains(filterEl)) ?? -1;
+    return columnIndex >= 0 ? this.gridColumns.get(columnIndex) : undefined;
+  }
+
+  /**
+   * Serializable state of a filter. Clarity's wrapper of a custom string filter returns itself as state,
+   * which is reduced to its value.
+   */
+  getFilterState(filter: ClrDatagridFilterInterface<unknown, unknown>): Record<string, unknown> {
+    const state = (filter as { state?: unknown }).state;
+    if (state && state !== filter) {
+      return state as Record<string, unknown>;
+    }
+    return 'value' in filter ? { value: (filter as unknown as { value: unknown }).value } : {};
+  }
+
+  /** Clears a filter, whatever API it offers. */
+  clearFilter(filter: ClrDatagridFilterInterface<unknown, unknown>): void {
+    const clearable = filter as unknown as { clearFilter?: () => void; clearFilters?: () => void; value?: unknown };
+    if (!filter.isActive()) {
+      return;
+    }
+    const clear = clearable.clearFilter ?? clearable.clearFilters;
+    if (clear) {
+      clear.call(filter);
+    } else if ('value' in clearable) {
+      clearable.value = '';
     }
   }
 
