@@ -15,7 +15,7 @@ $contentTopMargin: calc(2 * var(--cds-global-space-15));
   top: $contentTopMargin;
   left: 57rem;
   border-left: 1px solid var(--cds-alias-object-border-color);
-  z-index: 100000;
+  z-index: 10; // below modals and their backdrop
 
   .scroll-to-top {
     display: none;

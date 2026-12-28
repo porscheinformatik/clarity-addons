@@ -33,6 +33,14 @@ import { ClrDatagridFilterManagerComponent } from './filter-manager.component';
           <clr-enum-filter clrProperty="kind" [clrPossibleValues]="['a', 'b']"></clr-enum-filter>
         </clr-dg-filter>
       </clr-dg-column>
+      <clr-dg-column>
+        Brand
+        <clr-dg-string-filter [clrDgStringFilter]="brandFilter"></clr-dg-string-filter>
+      </clr-dg-column>
+      <clr-dg-column>
+        Started
+        <clr-dg-filter><clr-string-filter clrProperty="started"></clr-string-filter></clr-dg-filter>
+      </clr-dg-column>
       <clr-dg-column clrDgField="city">City</clr-dg-column>
       <clr-dg-column>No field, no filter</clr-dg-column>
     </clr-datagrid>
@@ -49,6 +57,7 @@ import { ClrDatagridFilterManagerComponent } from './filter-manager.component';
   ],
 })
 class TestHostComponent {
+  brandFilter = { accepts: (item: any, search: string) => item.brand === search };
   @ViewChild(ClrDatagridFilterManagerComponent) manager: ClrDatagridFilterManagerComponent;
   @ViewChild(ClrStringFilterComponent) stringFilter: ClrStringFilterComponent<any>;
   @ViewChild(ClrNumericFilterComponent) numericFilter: ClrNumericFilterComponent<any>;
@@ -95,6 +104,23 @@ describe('ClrDatagridFilterManagerComponent', () => {
     expect(inputs('name')[0].value).toBe('abc');
     expect(q('filter-manager-entry-age')).not.toBeNull();
     expect(q('filter-manager-entry-city')).toBeNull();
+  }));
+
+  it('lists filters of columns without field, with title and value', fakeAsync(() => {
+    const filters = host.manager['persistence'].getAllFilters();
+    (filters.find(f => f.name === 'started').filter as any).value = 'x';
+    const brandFilter = filters.find(f => f.name === 'column-4').filter as any;
+    brandFilter.value = 'Audi';
+    q('filter-manager-button').click();
+    flush();
+
+    expect(q('filter-manager-entry-started').querySelector('.filter-manager-label').textContent).toContain('Started');
+    expect(q('filter-manager-entry-column-4').textContent).toContain('Brand');
+    expect(q('filter-manager-entry-column-4').textContent).toContain('Audi');
+
+    q('filter-manager-clear-column-4').click();
+    flush();
+    expect(brandFilter.value).toBe('');
   }));
 
   it('lists only active and predefined filters', fakeAsync(() => {

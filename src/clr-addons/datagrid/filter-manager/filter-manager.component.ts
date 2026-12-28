@@ -16,7 +16,9 @@ import {
   ClarityIcons,
   angleIcon,
   ClrDatagrid,
+  ClrDatagridColumn,
   ClrDatagridFilter,
+  ClrDatagridFilterInterface,
   ClrIcon,
   filterGridIcon,
   trashIcon,
@@ -93,35 +95,48 @@ export class ClrDatagridFilterManagerComponent implements OnInit {
   get entries(): ClrFilterManagerEntry[] {
     const columnRefs = this.persistence?.gridColumnRefs?.toArray() ?? [];
     const columns = this.datagrid.columns.toArray();
-    const filters = this.persistence
+    const filters: { name: string; filter: unknown; container?: ClrDatagridFilter; column?: ClrDatagridColumn }[] = this
+      .persistence
       ? this.persistence.getAllFilters()
-      : columns.filter(col => col.filter && col.field).map(col => ({ name: col.field, filter: col.filter }));
+      : columns
+          .filter(col => col.filter && col.field)
+          .map(col => ({ name: col.field, filter: col.filter, column: col }));
 
     const entries: ClrFilterManagerEntry[] = [];
-    filters.forEach(
-      ({ name, filter: rawFilter, container }: { name: string; filter: unknown; container?: ClrDatagridFilter }) => {
-        const filter = rawFilter as any;
-        const active = !!filter.isActive?.();
-        const columnIndex = columns.findIndex(col => col.field === name);
-        if (!active && !this.stickyFilters?.includes(name)) {
-          return;
-        }
-        entries.push({
-          field: name,
-          template: (filter as Partial<ClrFilterWithTemplate>).filterTemplate,
-          active,
-          label: this.labels?.[name] ?? this.getTitle(columnRefs[columnIndex]) ?? name,
-          value: active ? this.formatState(filter.state) : '',
-          clear: () => (filter.clearFilter ?? filter.clearFilters)?.call(filter),
-          edit: container ? () => this.edit(container) : undefined,
-        });
+    filters.forEach(({ name, filter: rawFilter, container, column }) => {
+      const filter = rawFilter as any;
+      const active = !!filter.isActive?.();
+      const columnIndex = column ? columns.indexOf(column) : columns.findIndex(col => col.field === name);
+      if (!active && !this.stickyFilters?.includes(name)) {
+        return;
       }
-    );
+      entries.push({
+        field: name,
+        template: (filter as Partial<ClrFilterWithTemplate>).filterTemplate,
+        active,
+        label: this.labels?.[name] ?? this.getTitle(columnRefs[columnIndex]) ?? name,
+        value: active ? this.formatState(this.getState(filter)) : '',
+        clear: () => this.clear(filter),
+        edit: container ? () => this.edit(container) : undefined,
+      });
+    });
     return entries;
   }
 
   get activeCount(): number {
     return this.entries.filter(entry => entry.active).length;
+  }
+
+  private getState(filter: ClrDatagridFilterInterface<unknown, unknown>): Record<string, unknown> | undefined {
+    return this.persistence ? this.persistence.getFilterState(filter) : (filter as any).state;
+  }
+
+  private clear(filter: ClrDatagridFilterInterface<unknown, unknown>) {
+    if (this.persistence) {
+      this.persistence.clearFilter(filter);
+    } else {
+      ((filter as any).clearFilter ?? (filter as any).clearFilters)?.call(filter);
+    }
   }
 
   private edit(container: ClrDatagridFilter) {
