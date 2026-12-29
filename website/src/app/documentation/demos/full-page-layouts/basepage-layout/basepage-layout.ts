@@ -17,6 +17,7 @@ import {
   ClrContentPanelContainerContent,
   ClrActionPanelContainer,
   ClrActionPanelContainerContent,
+  ClrSiblingNavigation,
 } from '@porscheinformatik/clr-addons';
 import { ClrButtonGroupModule, ClrIcon, ClrMainContainerModule, ClrNavigationModule } from '@clr/angular';
 import { DemoMenu } from '../demo-menu/demo-menu';
@@ -41,6 +42,7 @@ import { DemoMenu } from '../demo-menu/demo-menu';
     ClrActionPanelContainer,
     ClrActionPanelContainerContent,
     ClrActionPanel,
+    ClrSiblingNavigation,
   ],
 })
 export class BasepageLayoutDemo implements OnInit {
@@ -48,6 +50,9 @@ export class BasepageLayoutDemo implements OnInit {
   withContentPanel = false;
   withActionPanel = false;
   withHistory = false;
+  withSiblingNavigation = false;
+  siblingIndex = 0;
+  siblingNames = ['Invoice 1', 'Invoice 2', 'Invoice 3'];
   id: string;
 
   @ViewChild('contentPanelOffer')
@@ -68,6 +73,7 @@ export class BasepageLayoutDemo implements OnInit {
     this.withContentPanel = this.collectRouteData('withPanel')[0];
     this.withActionPanel = this.collectRouteData('withActionPanel')[0];
     this.withHistory = this.collectRouteData('withHistory')[0];
+    this.withSiblingNavigation = this.collectRouteData('withSiblingNavigation')[0];
     this.id = this.collectRouteData('id')[0];
     if (this.withHistory) {
       const historyEntry1: ClrHistoryModel = {

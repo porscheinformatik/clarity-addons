@@ -71,6 +71,15 @@ const fullPageLayoutsRoutes: Routes = [
         },
       },
       {
+        path: `sibling-navigation`,
+        loadChildren: () =>
+          import('./basepage-layout/basepage-layout.demo.module').then(m => m.BasepageLayoutDemoModule),
+        data: {
+          browserTitle: 'Sibling Navigation Layout',
+          withSiblingNavigation: true,
+        },
+      },
+      {
         path: `content-panel`,
         loadChildren: () =>
           import('./basepage-layout/basepage-layout.demo.module').then(m => m.BasepageLayoutDemoModule),

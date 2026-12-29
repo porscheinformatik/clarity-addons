@@ -40,6 +40,14 @@
           >Content Panel</a
         >
       </li>
+      <li>
+        <a
+          routerLink="."
+          fragment="sibling-navigation"
+          [class.active]="(activeFragment | async) === 'sibling-navigation'"
+          >Sibling Navigation</a
+        >
+      </li>
     </ul>
   </div>
 
@@ -470,5 +478,76 @@
       </div>
       <clr-code-snippet [clrCode]="htmlExampleContentPanel"></clr-code-snippet>
     </div>
+
+    <h2 id="sibling-navigation">Sibling Navigation</h2>
+    <h5 class="component-summary">Navigate between related pages of the same type.</h5>
+    <p>
+      Navigate between related pages in carousel style, wrapping from the last page to the first and vice versa. Hide
+      the buttons when there are no siblings.
+    </p>
+    <p>
+      The tooltip for each button should show the destination's position and the total number of available pages, for
+      example <code style="white-space: nowrap">"2 of 3"</code>.
+    </p>
+    <p>
+      Use <kbd>Ctrl + Shift + ← / →</kbd> to navigate. The shortcut is already used for text selection in input and text
+      fields, so sibling navigation is disabled there and inside dialogs.
+    </p>
+    <h3>Best practices</h3>
+    <ul class="list">
+      <li>Use a fast sibling lookup API that returns only the data needed for navigation.</li>
+      <li>Include only pages the user may access and enforce authorization when opening a page.</li>
+    </ul>
+    <p>
+      <a
+        routerLink="/full-page-layouts/sibling-navigation"
+        style="display: inline-flex; align-items: center; gap: 0.25rem"
+      >
+        <cds-icon shape="display" aria-hidden="true"></cds-icon>View the sibling navigation demo
+      </a>
+    </p>
+    <h3>Summary of Options</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="left">Input/Output</th>
+          <th class="left clr-hidden-xs-down">Type</th>
+          <th class="clr-hidden-xs-down">Default</th>
+          <th class="left">Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">
+            <b>(directionSelected)</b>
+            <div class="clr-hidden-sm-up">Type: number</div>
+          </td>
+          <td class="left clr-hidden-xs-down">number</td>
+          <td class="clr-hidden-xs-down">-</td>
+          <td class="left">Emits -1 for previous or 1 for next.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h4>Content projection</h4>
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="left">Slot</th>
+          <th class="left">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left"><code>prev-tooltip</code></td>
+          <td class="left">Previous tooltip content</td>
+        </tr>
+        <tr>
+          <td class="left"><code>next-tooltip</code></td>
+          <td class="left">Next tooltip content</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3>Example</h3>
+    <clr-code-snippet [clrCode]="siblingNavigationExample"></clr-code-snippet>
   </article>
 </clr-doc-wrapper>

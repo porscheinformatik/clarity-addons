@@ -9,6 +9,7 @@ import { ClrBackButtonModule } from './back-button';
 import { ClrBreadcrumbModule } from './breadcrumb';
 import { ClrCollapseExpandSectionModule } from './collapse-expand-section';
 import { ClrContentPanelModule } from './content-panel';
+import { ClrSiblingNavigationModule } from './sibling-navigation';
 import { ClrDataListValidatorModule } from './data-list-validator';
 import { ClrDateTimeModule } from './date-time-container';
 import { ClrDotPagerModule } from './dot-pager';
@@ -80,6 +81,7 @@ import { CngInputSuffixDirective } from './input-suffix';
     ClrBreadcrumbModule,
     ClrMainNavGroupModule,
     ClrContentPanelModule,
+    ClrSiblingNavigationModule,
     ClrNotificationModule,
     ClrFlowBarModule,
     ClrBackButtonModule,

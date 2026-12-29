@@ -6,7 +6,9 @@
   <div class="content-header">
     <clr-back-button></clr-back-button>
     <h2>
-      @if (withActionPanel) {
+      @if (withSiblingNavigation) {
+      <span>{{ siblingNames[siblingIndex] }}</span>
+      } @else if (withActionPanel) {
       <span>Action Panel</span>
       } @else if (withContentPanel) {
       <span>Content Panel</span>
@@ -16,6 +18,19 @@
       <span>Base Page Layout</span>
       }
     </h2>
+    @if (withSiblingNavigation) {
+    <clr-sibling-navigation
+      style="margin-left: 0.5rem"
+      (directionSelected)="siblingIndex = (siblingIndex + $event + siblingNames.length) % siblingNames.length"
+    >
+      <span slot="prev-tooltip">
+        {{ ((siblingIndex + siblingNames.length - 1) % siblingNames.length) + 1 }} of {{ siblingNames.length }}
+      </span>
+      <span slot="next-tooltip">
+        {{ ((siblingIndex + 1) % siblingNames.length) + 1 }} of {{ siblingNames.length }}
+      </span>
+    </clr-sibling-navigation>
+    }
     <div class="command-bar">
       @if (withHistory) {
       <clr-history
@@ -114,7 +129,14 @@
   } @else {
   <div class="content-container">
     <div class="content-area">
-      This is the page content@if (id) {
+      @if (withSiblingNavigation) {
+      <h3>Sibling Navigation Layout</h3>
+      <p>Current example: {{ siblingNames[siblingIndex] }}</p>
+      <p>
+        Use the header buttons or <kbd>Ctrl + Shift + ← / →</kbd> to cycle through invoices. Navigation wraps from the
+        last invoice to the first and from the first to the last. Hide the buttons when there are no siblings.
+      </p>
+      } @else { This is the page content@if (id) {
       <span> for submenu {{ id }}</span>
       }
       <p>
@@ -173,6 +195,7 @@
         diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea
         takimata sanctus est Lorem ipsum dolor sit amet.
       </p>
+      }
     </div>
   </div>
   }
