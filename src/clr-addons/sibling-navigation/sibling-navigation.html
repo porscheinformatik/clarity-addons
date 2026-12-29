@@ -1,0 +1,30 @@
+<div class="btn-group">
+  <clr-tooltip class="tooltip">
+    <button
+      type="button"
+      class="btn btn-sm btn-icon"
+      clrTooltipTrigger
+      [attr.aria-labelledby]="previousTooltip.id"
+      (click)="directionSelected.emit(-1)"
+    >
+      <cds-icon shape="angle" direction="left" aria-hidden="true" />
+    </button>
+    <clr-tooltip-content #previousTooltip class="clr-tooltip-fit-content" clrPosition="bottom-right">
+      <ng-content select="[slot='prev-tooltip']" />
+    </clr-tooltip-content>
+  </clr-tooltip>
+  <clr-tooltip class="tooltip">
+    <button
+      type="button"
+      class="btn btn-sm btn-icon"
+      clrTooltipTrigger
+      [attr.aria-labelledby]="nextTooltip.id"
+      (click)="directionSelected.emit(1)"
+    >
+      <cds-icon shape="angle" direction="right" aria-hidden="true" />
+    </button>
+    <clr-tooltip-content #nextTooltip class="clr-tooltip-fit-content" clrPosition="bottom-right">
+      <ng-content select="[slot='next-tooltip']" />
+    </clr-tooltip-content>
+  </clr-tooltip>
+</div>

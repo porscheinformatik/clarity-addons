@@ -73,7 +73,7 @@ export class ClrKeyboardNavCtrlArrowDirective implements AfterViewInit {
 
   @HostListener('window:keydown', ['$event'])
   onWindowKeyDown(event: KeyboardEvent): void {
-    if (this.clrNavDisabled || !event.ctrlKey) {
+    if (this.clrNavDisabled || !event.ctrlKey || event.shiftKey) {
       return;
     }
 

@@ -277,6 +277,18 @@ const HTML_EXAMPLE_CP = `
 </clr-content-panel-container>
 `;
 
+const SIBLING_NAVIGATION_EXAMPLE = `
+<clr-sibling-navigation
+  (directionSelected)="openSibling(siblings[(currentIndex + $event + siblings.length) % siblings.length])">
+  <span slot="prev-tooltip">
+    {{ ((currentIndex + siblings.length - 1) % siblings.length) + 1 }} of {{ siblings.length }}
+  </span>
+  <span slot="next-tooltip">
+    {{ ((currentIndex + 1) % siblings.length) + 1 }} of {{ siblings.length }}
+  </span>
+</clr-sibling-navigation>
+`;
+
 @Component({
   selector: 'clr-page-layouts-demo-docu',
   templateUrl: './page-layouts.demo.html',
@@ -314,6 +326,7 @@ export class PageLayoutsDemo extends ClarityDocComponent {
   activeFragment;
   htmlExampleActionPanel = HTML_EXAMPLE_AP;
   htmlExampleContentPanel = HTML_EXAMPLE_CP;
+  siblingNavigationExample = SIBLING_NAVIGATION_EXAMPLE;
 
   constructor(public route: ActivatedRoute) {
     super('page-layouts');
